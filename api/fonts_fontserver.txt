@@ -1,0 +1,4 @@
+pkg fonts/fontserver
+func CSS(prefix string, families ...fonts.Family) string
+func Handler(families ...fonts.Family) http.Handler
+func Name(face fonts.Face) string

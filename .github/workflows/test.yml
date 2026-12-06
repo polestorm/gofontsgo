@@ -41,7 +41,7 @@ jobs:
       - name: tools
         if: matrix.os == 'ubuntu-latest'
         run: |
-          for tool in fetchfonts pdfcheck size; do
+          for tool in fetchfonts pdfcheck size compare; do
             test -z "$(gofmt -l tools/$tool)"
             go -C tools/$tool vet ./...
             go -C tools/$tool test ./...

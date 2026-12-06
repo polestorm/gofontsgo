@@ -9,9 +9,4 @@ Status: przyjęte
 | CMAP-003 | Wrogi plik (obcięty, nachodzące albo powtórzone tablice, długości poza plikiem, segmenty i grupy nierosnące, numery glifów poza `maxp`) kończy się błędem ze stałym kodem z `docs/errors.md`, bez paniki; praca ograniczona rozmiarem pliku i liczbą znaków BMP (65 536). Testy: `TestHostileFiles`, `FuzzCmap`; kampania fuzzingu ≥ 24 h rdzenia przed v0.1.0 (K3, etap 3). |
 | CMAP-004 | `Covers(face, runes)` zwraca znaki niepokryte, w kolejności podania, każdy raz; zestawy `Polish` (ĄĆĘŁŃÓŚŹŻ ąćęłńóśźż), `Latin1` (U+0020–U+007E, U+00A0–U+00FF), `Punctuation` („ ” “ ‚ ‘ ’ « » – — …), `Currency` ($ £ ¥ €) są eksportowane jako `CharSet` z niezmiennym tekstem (`Runes` daje kopię). |
 | CMAP-005 | Każda rodzina deklaruje zestawy, które pokrywa (`Family.CharSets`), co najmniej `Polish`; Noto Sans i Encode Sans także `Punctuation` i `Currency`; `TestCoverage` sprawdza deklarację na każdym pliku rodziny (K2). |
-
-Status: szkic
-
-| Id | Wymaganie |
-|---|---|
 | CMAP-006 | Wynik parsera zgodny z czarną skrzynką (inny czytnik `cmap`, uruchomiony w narzędziu poza modułem) na każdym osadzonym pliku: ta sama mapa znak → glif. |

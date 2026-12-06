@@ -8,8 +8,10 @@ zależności. Skrót roboczy: *fonts.
 Katalog przygotowany 2026-12-06 w sesji ksefbridge (decyzja Michała z 2026-12-06: „gofontsgo — zgoda”). Etapy 0
 (szkielet, test pokrycia wymagań, reguły importów, CI), 1 (15 krojów z manifestami, parser `cmap`,
 `TestCoverage`, `tools/fetchfonts`) i 2 (CSS, `fonts/fontserver`, `PDFFonts`, `tools/pdfcheck`, `tools/size`;
-ADR 0003) wykonane 2026-12-06; **następny: etap 3** (kampania `FuzzCmap` ≥ 24 h rdzenia na M5 Pro / M6,
-porównanie z konkurencją do README, CMAP-006, API-003, v0.1.0 z podpisanym tagiem i upublicznienie). Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
+ADR 0003) wykonane 2026-12-06; **etap 3 w toku**: porównanie z `gofont`, CMAP-006, API-003 zrobione;
+kampania `FuzzCmap` (commit `3957190`, M6, 6 × 4 h = 24 h rdzenia) zlecona 2026-12-06 — po niej wpis w
+`docs/test-log.md`, ziarna do `testdata/fuzz`, potem v0.1.0 z podpisanym tagiem i upublicznienie (ADR 0002 pkt 4)
+**po zgodzie właściciela**. Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
 z `thundernixon`, nazwa zostaje, publiczne od v0.1.0, adapter `gopdfgo` u wywołującego). Zacznij od `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
 `docs/adr/open-questions.md`, `requirements/README.md` (wymagania `FILE`, `CMAP`, `USE` są szkicami do przeglądu
 na początku swojego etapu).

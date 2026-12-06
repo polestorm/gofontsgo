@@ -11,6 +11,8 @@ Entries are appended, never edited. Fuzzing is counted in core-hours per fuzzer 
 - 2026-12-06, stage 2 (after `4b730df`, before its commit): `tools/pdfcheck` with gopdfgo v0.1.1 and
   pdftotext 26.10.0, 33 checks passed ([raw output](results/pdfcheck.txt)); `tools/size`
   ([raw output](results/size.md)).
+- 2026-12-06, stage 3 (after `3957190`): `tools/compare` — the `cmap` parser and `golang.org/x/image/font/sfnt`
+  v0.48.0 agree on all 1,112,064 code points of each of the 15 files ([raw output](results/compare.md)).
 
 ## Fuzzing
 
@@ -19,3 +21,5 @@ No campaign yet; criterion K3 asks for at least 24 core-hours of `FuzzCmap` befo
 - 2026-12-06, stage 1 code (before the first commit): a check, not a campaign — `FuzzCmap` locally on the
   owner's Mac, 60 s wall clock, `-parallel 2`, coverage-guided, 10.2 M executions, 75 new inputs (not kept),
   no failures.
+- 2026-12-06 13:46: campaign queued — `FuzzCmap` on commit `3957190`, Mac mini M6 (darwin/arm64), 6 processes ×
+  4 h wall clock = 24 core-hours; starts when the job before it ends (about 01:36 on 2026-12-07).

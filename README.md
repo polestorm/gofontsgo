@@ -5,23 +5,30 @@ and a tested list of the characters it covers, Polish letters included. Ready to
 page served by Go (`@font-face`, inline or as cached HTTP resources), a PDF made with `gopdfgo/htmlpdf`, and
 any code that wants the bytes of a font. Pure Go, no cgo, no dependencies.
 
-**Status: stage 2 of 3 before v0.1.0 — fonts, coverage check, CSS and PDF helpers are in; the fuzzing campaign
-and the comparison measurements come in stage 3. Not released.**
+**Status: stage 3 of 3 before v0.1.0 — fonts, coverage check, CSS and PDF helpers and the comparison are in;
+the fuzzing campaign is queued. Not released.**
 
-| | gofontsgo | `golang.org/x/image/font/gofont` | hand-made copy + base64 `@font-face` |
-|---|---|---|---|
-| licence text and source pinned per file | ✓ (K1, K6) | not measured | not measured |
-| tested character coverage per face | ✓ (K2) | not measured | not measured |
-| ready `@font-face` (inline and HTTP with cache) | ✓ | not measured | not measured |
-| fonts for `gopdfgo/htmlpdf`, Polish text checked in the PDF | ✓ (K4)¹ | not measured | not measured |
-| a program grows only by the families it imports | ✓ (K5)² | not measured | not measured |
-| no cgo, no dependencies | ✓ | not measured | not measured |
+| | gofontsgo | `golang.org/x/image/font/gofont` |
+|---|---|---|
+| faces covering Polish, Latin-1, quotes and dashes, currency signs¹ | 🥈 14 of 15 (Noto Sans Mono lacks U+00AD) | 🥇 12 of 12 |
+| choice of typefaces | 🥇 6 families: sans, mono, two narrow widths (15 faces) | 🥈 1 design: Go (12 faces) |
+| smallest unit a program imports² | 🥈 a family: 0.27–1.75 MB | 🥇 a face: about 0.16 MB |
+| licence text available to the program | 🥇 `Family.License` | 🥈 in the repository only |
+| upstream file pinned by commit and SHA-256, re-fetch tool | 🥇 ✓ (`manifest.json`, `tools/fetchfonts`) | n/a: the fonts are made in that repository |
+| ready `@font-face` (inline, or HTTP with a year-long cache) | 🥇 ✓ | 🥈 — |
+| Polish text checked in a PDF from `gopdfgo/htmlpdf`³ | 🥇 ✓ every face | not measured |
+| own `cmap` reader, cross-checked⁴ | 🥇 ✓ same answer on every code point | 🥈 — (bytes only) |
+| no cgo; module without dependencies | 🥇 ✓ | 🥈 no cgo; module `golang.org/x/image` requires `x/sys`, `x/text` |
 
-A ✓ in the gofontsgo column stands for a requirement with a test (`requirements/`), not for a comparison.
-Nothing has been measured against the other candidates yet, so no medals are awarded; the planned candidates
-and measurements are in [docs/methodology.md](docs/methodology.md).
-¹ [docs/results/pdfcheck.txt](docs/results/pdfcheck.txt): 33 checks with gopdfgo v0.1.1 and Poppler's pdftotext.
-² [docs/results/size.md](docs/results/size.md): the files of the family plus 16–27 KB.
+Measured on 2026-12-06 (gofontsgo at the commit that added this table, `golang.org/x/image` v0.48.0); rows without
+a footnote come from each package's documentation and `go.mod`. How each row was measured, and how to repeat
+it: [docs/methodology.md](docs/methodology.md).
+¹ [docs/results/compare.md](docs/results/compare.md), measured with `fonts.Covers` on every file of both.
+² [docs/results/size.md](docs/results/size.md): a program grows by the files of the family plus 16–27 KB;
+gofont: 1,951,876 bytes in 12 packages, one face each ([docs/results/compare.md](docs/results/compare.md)).
+³ [docs/results/pdfcheck.txt](docs/results/pdfcheck.txt): 33 checks with gopdfgo v0.1.1 and Poppler's pdftotext.
+⁴ [docs/results/compare.md](docs/results/compare.md): `fonts.Covers` and `golang.org/x/image/font/sfnt` (run as a
+black box) agree on all 1,112,064 code points of each of the 15 files.
 
 ## Why gofontsgo
 
@@ -87,8 +94,8 @@ Condensed"`. When a PDF engine gets the files themselves (`PDFFonts`), use `font
 
 ## Status
 
-Stage 2 of the [roadmap](docs/roadmap.md) (in Polish). Not released. The `cmap` parser has a fuzzer; no fuzzing
-campaign yet, only a one-minute check ([test log](docs/test-log.md)).
+Stage 3 of the [roadmap](docs/roadmap.md) (in Polish). Not released. The `cmap` parser has a fuzzer; its first campaign
+(24 core-hours) is queued, so far only a one-minute check ([test log](docs/test-log.md)).
 
 ## The test corpus
 
@@ -100,8 +107,10 @@ the weights and styles against each file's `OS/2` table and the declared charact
 
 ## How the comparison was measured
 
-The comparison with other candidates has not been measured yet. The numbers for gofontsgo itself come from
-`tools/pdfcheck` and `tools/size`; how to run them is in [docs/methodology.md](docs/methodology.md).
+Three tools, each a separate module in `tools/` with its raw output in [docs/results/](docs/results/):
+`tools/compare` (coverage of both candidates and the cross-check of the `cmap` reader), `tools/size` (growth
+of a program per package) and `tools/pdfcheck` (PDF from `gopdfgo/htmlpdf`, read back with `pdftotext`). The
+commands, versions, settings and what counts as a failure are in [docs/methodology.md](docs/methodology.md).
 
 ## Documentation
 

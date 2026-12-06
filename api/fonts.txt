@@ -1,0 +1,22 @@
+pkg fonts
+const Italic
+const Normal Style
+func (c CharSet) Runes() []rune
+func (e *Error) Error() string
+func (e *Error) Is(target error) bool
+func (s Style) String() string
+func CSS(url func(Face) string, families ...Family) string
+func CSSDataURL(families ...Family) string
+func Covers(face Face, runes []rune) ([]rune, error)
+func FileType(data []byte) (mime, format string)
+func PDFFonts(families ...Family) []NamedFont
+type CharSet struct { Name string Chars string }
+type Error struct { Code string Msg string }
+type Face struct { Weight int Style Style FileName string Data []byte }
+type Family struct { Name string Faces []Face CharSets []CharSet License string Source string }
+type NamedFont struct { Name string Data []byte }
+type Style int
+var Currency
+var Latin1
+var Polish
+var Punctuation

@@ -14,8 +14,8 @@ Fonts:
   Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
   Files from https://github.com/notofonts/notofonts.github.io (fonts/*/unhinted/ttf).
 
-- Encode Sans (package encodesans), Encode Sans Semi Condensed (same package) and Encode Sans Condensed
-  (same package), SIL Open Font License 1.1 with the Reserved Font Name "Encode Sans" (Impallari Type, Andres Torresi, Jacques Le Bailly;
+- Encode Sans (package encodesans), Encode Sans Semi Condensed (package encodesanssemicondensed) and
+  Encode Sans Condensed (package encodesanscondensed), SIL Open Font License 1.1 with the Reserved Font Name "Encode Sans" (Impallari Type, Andres Torresi, Jacques Le Bailly;
   static instances by Stephen Nixon):
   Copyright 2020 The Encode Project Authors (https://github.com/thundernixon/Encode-Sans), with Reserved Font Name "Encode Sans”.
   Files from https://github.com/thundernixon/Encode-Sans (fonts/EncodeSans/static). Inside the files all three

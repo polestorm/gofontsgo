@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "name": "EncodeSans-SemiCondensedRegular.ttf",
+      "url": "https://raw.githubusercontent.com/thundernixon/Encode-Sans/6407de854a4dc3bfbe2160a11c5b57f5a1baf3bc/fonts/EncodeSans/static/EncodeSans-SemiCondensedRegular.ttf",
+      "sha256": "647954d0238cd3fcd54761cf02345e5a41936de0d75eaf264572d66633089ceb"
+    },
+    {
+      "name": "EncodeSans-SemiCondensedMedium.ttf",
+      "url": "https://raw.githubusercontent.com/thundernixon/Encode-Sans/6407de854a4dc3bfbe2160a11c5b57f5a1baf3bc/fonts/EncodeSans/static/EncodeSans-SemiCondensedMedium.ttf",
+      "sha256": "38b6574863ef9272ed0094fc0ddb2b2aa5929aa5e8d790d08b5cb06e4a0720f3"
+    },
+    {
+      "name": "EncodeSans-SemiCondensedSemiBold.ttf",
+      "url": "https://raw.githubusercontent.com/thundernixon/Encode-Sans/6407de854a4dc3bfbe2160a11c5b57f5a1baf3bc/fonts/EncodeSans/static/EncodeSans-SemiCondensedSemiBold.ttf",
+      "sha256": "1de6f177e0b29dc1560f9e3064604d709d242cf5fff808fdc3906e9cb8d6c041"
+    },
+    {
+      "name": "OFL.txt",
+      "url": "https://raw.githubusercontent.com/thundernixon/Encode-Sans/6407de854a4dc3bfbe2160a11c5b57f5a1baf3bc/OFL.txt",
+      "sha256": "b47f4d635e8c592a37e98f751627cad0a81694c56aecc603b33819a908ea9625"
+    }
+  ]
+}

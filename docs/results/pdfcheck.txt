@@ -1,0 +1,35 @@
+# pdftotext version 26.10.0; gopdfgo gopdfgo/webrender 0.1.1
+ok	text NotoSans-Regular.ttf	text as written
+ok	text NotoSans-Italic.ttf	text as written
+ok	text NotoSans-Bold.ttf	text as written
+ok	text NotoSans-BoldItalic.ttf	text as written
+ok	text NotoSansMono-Regular.ttf	text as written
+ok	text EncodeSans-Light.ttf	text as written
+ok	text EncodeSans-Regular.ttf	text as written
+ok	text EncodeSans-Medium.ttf	text as written
+ok	text EncodeSans-SemiBold.ttf	text as written
+ok	text EncodeSans-SemiCondensedRegular.ttf	text as written
+ok	text EncodeSans-SemiCondensedMedium.ttf	text as written
+ok	text EncodeSans-SemiCondensedSemiBold.ttf	text as written
+ok	text EncodeSans-CondensedRegular.ttf	text as written
+ok	text EncodeSans-CondensedSemiBold.ttf	text as written
+ok	text JetBrainsMono-Regular.ttf	text as written
+ok	Options.Fonts + font-stretch EncodeSans-Light.ttf	word width 182.89 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-Light.ttf	word width 182.89 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-Regular.ttf	word width 187.26 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-Regular.ttf	word width 187.26 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-Medium.ttf	word width 192.34 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-Medium.ttf	word width 192.34 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-SemiBold.ttf	word width 198.01 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-SemiBold.ttf	word width 198.01 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-SemiCondensedRegular.ttf	word width 174.18 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-SemiCondensedRegular.ttf	word width 174.18 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-SemiCondensedMedium.ttf	word width 178.85 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-SemiCondensedMedium.ttf	word width 178.85 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-SemiCondensedSemiBold.ttf	word width 184.01 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-SemiCondensedSemiBold.ttf	word width 184.01 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-CondensedRegular.ttf	word width 161.16 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-CondensedRegular.ttf	word width 161.16 pt, as with the file alone
+ok	Options.Fonts + font-stretch EncodeSans-CondensedSemiBold.ttf	word width 169.94 pt, as with the file alone
+ok	CSSDataURL + family name EncodeSans-CondensedSemiBold.ttf	word width 169.94 pt, as with the file alone
+pdfcheck: 33 checks passed

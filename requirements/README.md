@@ -9,7 +9,7 @@ Każde wymaganie ma identyfikator `PREFIKS-nnn`. Testy odwołują się do nich p
 | `API` | `api.md` | proces, zależności, importy, stabilność API, kody błędów | 0, 1, 2 | przyjęte (API-001, API-002, API-004), API-003 szkic |
 | `FILE` | `files.md` | pliki fontów: manifest, sumy, niezmienione pliki, licencje, NOTICE | 1 | przyjęte |
 | `CMAP` | `cmap.md` | odczyt tablicy `cmap`, pokrycie znaków, zestawy znaków, wrogie pliki | 1, 3 | przyjęte (CMAP-001…005), CMAP-006 szkic |
-| `USE` | `use.md` | `CSSDataURL`, `Handler`, `CSSURL`, `PDFFonts`, rozmiar binarki | 2 | szkic |
+| `USE` | `use.md` | `CSS`, `CSSDataURL`, `fontserver`, `PDFFonts`, rozmiar binarki | 2 | przyjęte |
 
 ## Szkic a wymaganie przyjęte
 

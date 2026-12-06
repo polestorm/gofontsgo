@@ -6,9 +6,10 @@ PDF z `gopdfgo/htmlpdf` (`[]htmlpdf.Font`) i dowolny kod, który chce bajtów fo
 zależności. Skrót roboczy: *fonts.
 
 Katalog przygotowany 2026-12-06 w sesji ksefbridge (decyzja Michała z 2026-12-06: „gofontsgo — zgoda”). Etapy 0
-(szkielet, test pokrycia wymagań, reguły importów, CI) i 1 (15 krojów z manifestami, parser `cmap`,
-`TestCoverage`, `tools/fetchfonts`) wykonane 2026-12-06; **następny: etap 2** (CSS, `Handler`, `PDFFonts`,
-`tools/pdfcheck` — zacznij od pytania 6 w `open-questions.md`). Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
+(szkielet, test pokrycia wymagań, reguły importów, CI), 1 (15 krojów z manifestami, parser `cmap`,
+`TestCoverage`, `tools/fetchfonts`) i 2 (CSS, `fonts/fontserver`, `PDFFonts`, `tools/pdfcheck`, `tools/size`;
+ADR 0003) wykonane 2026-12-06; **następny: etap 3** (kampania `FuzzCmap` ≥ 24 h rdzenia na M5 Pro / M6,
+porównanie z konkurencją do README, CMAP-006, API-003, v0.1.0 z podpisanym tagiem i upublicznienie). Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
 z `thundernixon`, nazwa zostaje, publiczne od v0.1.0, adapter `gopdfgo` u wywołującego). Zacznij od `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
 `docs/adr/open-questions.md`, `requirements/README.md` (wymagania `FILE`, `CMAP`, `USE` są szkicami do przeglądu
 na początku swojego etapu).

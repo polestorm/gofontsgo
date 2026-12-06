@@ -33,10 +33,11 @@ type Face struct {
 
 // Family is a set of faces published under one name.
 type Family struct {
-	// Name is the name used for the family in CSS (font-family) and in PDF font lists. For most families it
-	// is the family name inside the font files; the narrow widths of Encode Sans are named here
+	// Name is the name of the family in the CSS rules of this module (font-family). For most families it is
+	// also the family name inside the font files; the narrow widths of Encode Sans are named here
 	// "Encode Sans Semi Condensed" and "Encode Sans Condensed", while their files name all widths
-	// "Encode Sans".
+	// "Encode Sans", so a PDF engine given the files (PDFFonts) knows them as "Encode Sans" with a
+	// font-stretch.
 	Name string
 	// Faces lists the faces from the lightest to the heaviest, upright before italic.
 	Faces []Face

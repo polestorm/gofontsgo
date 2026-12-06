@@ -1,6 +1,7 @@
 # Pytania otwarte
 
-Pytania 1–5 rozstrzygnięte 2026-12-06: ADR 0002. Zostają w pliku dla historii. Otwarte: 6.
+Pytania 1–5 rozstrzygnięte 2026-12-06: ADR 0002; pytanie 6 rozstrzygnięte tego samego dnia: ADR 0003. Zostają w
+pliku dla historii. Otwartych pytań nie ma.
 
 1. **Źródła krojów** — z wydań upstream (Noto: `notofonts/latin-greek-cyrillic`, wydanie z TTF statycznymi;
    Encode Sans i JetBrains Mono: `google/fonts` albo wydania autorów, katalog `ofl/…`) czy z jednego `google/fonts` dla wszystkich? Ten sam

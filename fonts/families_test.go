@@ -12,6 +12,8 @@ import (
 	"testing"
 
 	"github.com/polestorm/gofontsgo/encodesans"
+	"github.com/polestorm/gofontsgo/encodesanscondensed"
+	"github.com/polestorm/gofontsgo/encodesanssemicondensed"
 	"github.com/polestorm/gofontsgo/fonts"
 	"github.com/polestorm/gofontsgo/jetbrainsmono"
 	"github.com/polestorm/gofontsgo/notosans"
@@ -24,7 +26,9 @@ var packages = []struct {
 	dir      string
 	families []fonts.Family
 }{
-	{"encodesans", []fonts.Family{encodesans.Family, encodesans.SemiCondensed, encodesans.Condensed}},
+	{"encodesans", []fonts.Family{encodesans.Family}},
+	{"encodesanscondensed", []fonts.Family{encodesanscondensed.Family}},
+	{"encodesanssemicondensed", []fonts.Family{encodesanssemicondensed.Family}},
 	{"jetbrainsmono", []fonts.Family{jetbrainsmono.Family}},
 	{"notosans", []fonts.Family{notosans.Family}},
 	{"notosansmono", []fonts.Family{notosansmono.Family}},
@@ -183,8 +187,10 @@ func TestStaticFaces(t *testing.T) {
 // REQ: CMAP-004, CMAP-005
 func TestCoverage(t *testing.T) {
 	required := map[string][]fonts.CharSet{
-		"Noto Sans":   {fonts.Polish, fonts.Punctuation, fonts.Currency},
-		"Encode Sans": {fonts.Polish, fonts.Punctuation, fonts.Currency},
+		"Noto Sans":                  {fonts.Polish, fonts.Punctuation, fonts.Currency},
+		"Encode Sans":                {fonts.Polish, fonts.Punctuation, fonts.Currency},
+		"Encode Sans Semi Condensed": {fonts.Polish, fonts.Punctuation, fonts.Currency},
+		"Encode Sans Condensed":      {fonts.Polish, fonts.Punctuation, fonts.Currency},
 	}
 	names := func(sets []fonts.CharSet) (n []string) {
 		for _, s := range sets {

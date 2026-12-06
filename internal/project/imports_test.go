@@ -14,8 +14,9 @@ import (
 const module = "github.com/polestorm/gofontsgo"
 
 // TestImports pilnuje reguł importu biblioteki: tylko biblioteka standardowa i własne pakiety, bez unsafe;
-// pakiet rodziny (każdy poza fonts i internal/…) importuje tylko embed i pakiet fonts, żeby import jednej
-// rodziny nie wciągał danych innej; pakiet fonts nie importuje os. Sprawdza też, że go.mod nie ma require.
+// pakiet rodziny (każdy poza fonts, fonts/… i internal/…) importuje tylko embed i pakiet fonts, żeby import
+// jednej rodziny nie wciągał danych innej; pakiet fonts nie importuje os ani net/…, żeby program, który tylko
+// robi PDF, nie niósł serwera HTTP (ADR 0003). Sprawdza też, że go.mod nie ma require.
 // Narzędzia w tools/ są osobnymi modułami i nie podlegają tym regułom.
 // REQ: API-002
 func TestImports(t *testing.T) {
@@ -50,7 +51,7 @@ func TestImports(t *testing.T) {
 		}
 		checked++
 		pkg := filepath.ToSlash(filepath.Dir(p))
-		family := pkg != "fonts" && pkg != "internal" && !strings.HasPrefix(pkg, "internal/")
+		family := pkg != "fonts" && !strings.HasPrefix(pkg, "fonts/") && pkg != "internal" && !strings.HasPrefix(pkg, "internal/")
 		for _, im := range ast.Imports {
 			path, _ := strconv.Unquote(im.Path.Value)
 			first := strings.SplitN(path, "/", 2)[0]
@@ -61,8 +62,8 @@ func TestImports(t *testing.T) {
 				t.Errorf("%s imports unsafe", p)
 			case family && path != "embed" && path != module+"/fonts":
 				t.Errorf("%s: a family package may import only embed and %s/fonts, not %s", p, module, path)
-			case pkg == "fonts" && path == "os":
-				t.Errorf("%s: package fonts must not import os", p)
+			case pkg == "fonts" && (path == "os" || first == "net"):
+				t.Errorf("%s: package fonts must not import %s", p, path)
 			}
 		}
 		return nil

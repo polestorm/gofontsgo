@@ -1,0 +1,9 @@
+# Pliki fontów i dane testowe są porównywane co do bajta (SHA-256 w manifeście): git ich nie przekształca.
+*.ttf binary
+*.otf binary
+/testdata/** -text
+/**/testdata/** -text
+/api/** text eol=lf
+*.go text eol=lf
+*.md text eol=lf
+OFL.txt -text

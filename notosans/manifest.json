@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "name": "NotoSans-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/bfc31afe577504bc57290a92d067747a4331e3a3/fonts/NotoSans/unhinted/ttf/NotoSans-Regular.ttf",
+      "sha256": "f3961a9cde016d41a4879aecda1474d3a36d6bf54fa0e4643de029cc2248b0e8"
+    },
+    {
+      "name": "NotoSans-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/bfc31afe577504bc57290a92d067747a4331e3a3/fonts/NotoSans/unhinted/ttf/NotoSans-Italic.ttf",
+      "sha256": "678288f868807d4d64a6f3b51466871d117d915780381ce9d0ed4b3bcbd06d37"
+    },
+    {
+      "name": "NotoSans-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/bfc31afe577504bc57290a92d067747a4331e3a3/fonts/NotoSans/unhinted/ttf/NotoSans-Bold.ttf",
+      "sha256": "87cb2d84472a7d66da659ee47b6cdb9552326e8c128245231f191b6ac72529d9"
+    },
+    {
+      "name": "NotoSans-BoldItalic.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/notofonts.github.io/bfc31afe577504bc57290a92d067747a4331e3a3/fonts/NotoSans/unhinted/ttf/NotoSans-BoldItalic.ttf",
+      "sha256": "3d367743f371f28671d2764e911a53d7c20ec9b6aa8791d059e7090389fc52a5"
+    },
+    {
+      "name": "OFL.txt",
+      "url": "https://raw.githubusercontent.com/notofonts/latin-greek-cyrillic/ffaec0a756877220dbf718ce08b8479a0be82479/OFL.txt",
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+    }
+  ]
+}

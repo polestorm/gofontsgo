@@ -1,0 +1,26 @@
+gofontsgo
+Copyright 2026 Michał Głębowski
+
+The Go code and documentation of this product are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The font files are not covered by the Apache License. Each one is redistributed unchanged under the SIL Open
+Font License, Version 1.1, whose text (with the copyright notice of the font's authors) is kept as OFL.txt next
+to the font files of each family. The fonts, their authors and the exact source of every file are listed below
+and in the manifest of each family package.
+
+Fonts:
+
+- Noto Sans (package notosans) and Noto Sans Mono (package notosansmono), SIL Open Font License 1.1:
+  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+  Files from https://github.com/notofonts/notofonts.github.io (fonts/*/unhinted/ttf).
+
+- Encode Sans (package encodesans), Encode Sans Semi Condensed (same package) and Encode Sans Condensed
+  (same package), SIL Open Font License 1.1 with the Reserved Font Name "Encode Sans" (Impallari Type, Andres Torresi, Jacques Le Bailly;
+  static instances by Stephen Nixon):
+  Copyright 2020 The Encode Project Authors (https://github.com/thundernixon/Encode-Sans), with Reserved Font Name "Encode Sans”.
+  Files from https://github.com/thundernixon/Encode-Sans (fonts/EncodeSans/static). Inside the files all three
+  widths are named "Encode Sans"; the three names above are the names this module gives them in CSS and PDF.
+
+- JetBrains Mono (package jetbrainsmono), SIL Open Font License 1.1:
+  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+  Files from https://github.com/JetBrains/JetBrainsMono (fonts/ttf, tag v2.304).

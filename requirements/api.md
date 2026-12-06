@@ -1,0 +1,16 @@
+# Wymagania: API i proces
+
+Status: przyjęte
+
+| Id | Wymaganie |
+|---|---|
+| API-001 | Każde przyjęte wymaganie z `requirements/` ma test, który się na nie powołuje (`REQ:`), a każde odwołanie wskazuje istniejące wymaganie; sprawdza to `TestRequirementsCovered`. |
+| API-002 | Moduł bez sekcji `require`, buduje się z `CGO_ENABLED=0`; kod biblioteki importuje tylko bibliotekę standardową i własne pakiety; żaden pakiet nie importuje `unsafe`; pakiet rodziny (każdy poza `fonts` i `internal/…`) importuje tylko `embed` i `github.com/polestorm/gofontsgo/fonts`, więc import jednej rodziny nie wciąga danych innej (K5); pakiet `fonts` nie importuje `os` (dane dostaje od pakietów rodzin). Sprawdza `TestImports` i CI. |
+
+| API-004 | Błędy mają typ `*fonts.Error` ze stałym kodem (`errors.Is` porównuje kody); zbiór kodów w kodzie i w `docs/errors.md` jest ten sam (`TestErrorCatalog`). |
+
+Status: szkic
+
+| Id | Wymaganie |
+|---|---|
+| API-003 | Publiczne API każdego pakietu zapisane we wzorcu `api/<pakiet>.txt`; `TestAPISnapshot` porównuje wzorzec z kodem (etap 2, gdy API jest kompletne). |

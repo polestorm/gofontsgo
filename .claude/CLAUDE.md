@@ -10,8 +10,9 @@ Katalog przygotowany 2026-12-06 w sesji ksefbridge (decyzja Michała z 2026-12-0
 `TestCoverage`, `tools/fetchfonts`) i 2 (CSS, `fonts/fontserver`, `PDFFonts`, `tools/pdfcheck`, `tools/size`;
 ADR 0003) wykonane 2026-12-06; **etap 3 w toku**: porównanie z `gofont`, CMAP-006, API-003 zrobione;
 kampania `FuzzCmap` (commit `3957190`, M6, 6 × 4 h = 24 h rdzenia) zlecona 2026-12-06 — po niej wpis w
-`docs/test-log.md`, ziarna do `testdata/fuzz`, potem v0.1.0 z podpisanym tagiem i upublicznienie (ADR 0002 pkt 4)
-**po zgodzie właściciela**. Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
+`docs/test-log.md`, ziarna do `testdata/fuzz`, potem v0.1.0 z podpisanym tagiem **po zgodzie właściciela**. Repozytorium
+`polestorm/gofontsgo` jest **prywatne** (ADR 0004, zastępuje ADR 0002 pkt 4): bez tematu `gogo` i wpisu
+w `polestorm/README.md`, dopóki właściciel nie zdecyduje inaczej. Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
 z `thundernixon`, nazwa zostaje, publiczne od v0.1.0, adapter `gopdfgo` u wywołującego). Zacznij od `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
 `docs/adr/open-questions.md`, `requirements/README.md` (wymagania `FILE`, `CMAP`, `USE` są szkicami do przeglądu
 na początku swojego etapu).
@@ -30,8 +31,8 @@ na początku swojego etapu).
 
 ## Jak pracujemy
 
-- najpierw test, potem kod; repozytorium `github.com/polestorm/gofontsgo` **do założenia** (prywatne do decyzji
-  o publikacji); commit i push tylko na prośbę właściciela;
+- najpierw test, potem kod; repozytorium `github.com/polestorm/gofontsgo` założone 2026-12-06, prywatne
+  (ADR 0004); commit i push tylko na prośbę właściciela;
 - **reguły wspólne rodziny go*go** są w globalnym `~/.claude/CLAUDE.md` i nie są tu powtarzane (układ katalogu,
   README z tabelą porównania, ROADIE, Go 1.26, podpisane tagi, czysty rodowód);
 - pliki fontów są ładunkiem modułu i **leżą w repozytorium** (licencja OFL na to pozwala), każdy z pochodzeniem

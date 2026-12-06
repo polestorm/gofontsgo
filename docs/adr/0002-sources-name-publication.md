@@ -24,7 +24,7 @@ rekomendacje do pytań 1–5 z `open-questions.md`; ustalenia, na których się 
    Name nie wchodzi w grę). Wersja `impallari` (2017) odpada: starsza i inna niż font zmienny.
 3. **Nazwa zostaje `gofontsgo`.** Zakres v0.1.0 to kroje OFL; krój na innej wolnej licencji wymagałby tylko
    zmiany opisu.
-4. **Publiczne od v0.1.0**: wtedy pełne README z porównaniem z pomiarów etapu 3, repozytorium publiczne
+4. *(Zastąpione przez ADR 0004 z 2026-12-06: na razie prywatne.)* **Publiczne od v0.1.0**: wtedy pełne README z porównaniem z pomiarów etapu 3, repozytorium publiczne
    z tematem `gogo`, wpis w `polestorm/README.md` — nie wcześniej.
 5. **Połączenie z `gopdfgo` po stronie wywołującego**: `PDFFonts` zwraca `[]fonts.NamedFont`, konsument
    przepisuje je na `[]htmlpdf.Font` pętlą; `gopdfgo` bez zmian. Adapter wraca pod rozwagę przy trzecim

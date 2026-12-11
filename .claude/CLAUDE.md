@@ -9,8 +9,8 @@ Katalog przygotowany 2026-12-06 w sesji ksefbridge (decyzja Michała z 2026-12-0
 (szkielet, test pokrycia wymagań, reguły importów, CI), 1 (15 krojów z manifestami, parser `cmap`,
 `TestCoverage`, `tools/fetchfonts`) i 2 (CSS, `fonts/fontserver`, `PDFFonts`, `tools/pdfcheck`, `tools/size`;
 ADR 0003) wykonane 2026-12-06; **etap 3 w toku**: porównanie z `gofont`, CMAP-006, API-003 zrobione;
-kampania `FuzzCmap` (commit `3957190`, M6, 6 × 4 h = 24 h rdzenia) zlecona 2026-12-06 — po niej wpis w
-`docs/test-log.md`, ziarna do `testdata/fuzz`, potem v0.1.0 z podpisanym tagiem **po zgodzie właściciela**. Repozytorium
+kampania `FuzzCmap` (commit `3957190`, M6, 6 × 4 h = 24 h rdzenia) przeszła bez błędów 2026-12-07 (wpis w
+`docs/test-log.md`; bez nowych ziaren do `testdata/fuzz`); zostaje v0.1.0 z podpisanym tagiem **po zgodzie właściciela**. Repozytorium
 `polestorm/gofontsgo` jest **prywatne** (ADR 0004, zastępuje ADR 0002 pkt 4): bez tematu `gogo` i wpisu
 w `polestorm/README.md`, dopóki właściciel nie zdecyduje inaczej. Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
 z `thundernixon`, nazwa zostaje, publiczne od v0.1.0, adapter `gopdfgo` u wywołującego). Zacznij od `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,

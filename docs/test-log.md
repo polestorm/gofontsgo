@@ -23,3 +23,6 @@ No campaign yet; criterion K3 asks for at least 24 core-hours of `FuzzCmap` befo
   no failures.
 - 2026-12-06 13:46: campaign queued — `FuzzCmap` on commit `3957190`, Mac mini M6 (darwin/arm64), 6 processes ×
   4 h wall clock = 24 core-hours; starts when the job before it ends (about 01:36 on 2026-12-07).
+- 2026-12-07 01:36 – 05:36: the campaign queued above — `FuzzCmap` on commit `3957190`, Mac mini M6 (Apple M6,
+  darwin/arm64, Go 1.26.6), 6 processes, 4 h wall clock, 24 core-hours, coverage-guided, 4,544,518,265
+  executions, 88 new inputs, no failures. Recorded on 2026-12-11; the library code has not changed since.

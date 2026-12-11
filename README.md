@@ -6,7 +6,7 @@ page served by Go (`@font-face`, inline or as cached HTTP resources), a PDF made
 any code that wants the bytes of a font. Pure Go, no cgo, no dependencies.
 
 **Status: stage 3 of 3 before v0.1.0 — fonts, coverage check, CSS and PDF helpers and the comparison are in;
-the fuzzing campaign is queued. Not released.**
+the `cmap` parser has passed its fuzzing campaign. Not released.**
 
 | | gofontsgo | `golang.org/x/image/font/gofont` |
 |---|---|---|
@@ -95,7 +95,8 @@ Condensed"`. When a PDF engine gets the files themselves (`PDFFonts`), use `font
 ## Status
 
 Stage 3 of the [roadmap](docs/roadmap.md) (in Polish). Not released. The `cmap` parser has a fuzzer; its first campaign
-(24 core-hours) is queued, so far only a one-minute check ([test log](docs/test-log.md)).
+(24 core-hours on commit `3957190`, 4 hours of wall-clock time, 4.54 billion executions) found no failures
+([test log](docs/test-log.md)).
 
 ## The test corpus
 

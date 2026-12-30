@@ -1,41 +1,42 @@
-# Pytania otwarte
+# Open questions
 
-Pytania 1–5 rozstrzygnięte 2026-12-06: ADR 0002; pytanie 6 rozstrzygnięte tego samego dnia: ADR 0003. Zostają w
-pliku dla historii. Otwartych pytań nie ma.
+Questions 1–5 were settled on 2026-12-06 by ADR 0002, and question 6 on the same day by ADR 0003. They stay in
+this file for the record. There are no open questions.
 
-1. **Źródła krojów** — z wydań upstream (Noto: `notofonts/latin-greek-cyrillic`, wydanie z TTF statycznymi;
-   Encode Sans i JetBrains Mono: `google/fonts` albo wydania autorów, katalog `ofl/…`) czy z jednego `google/fonts` dla wszystkich? Ten sam
-   Noto Sans co w xml.pro (SHA-256 w `xml.pro/internal/shop/fonts`) — ustalić, z którego wydania pochodzi.
-2. **Encode Sans** — w `google/fonts` bywa tylko jako font zmienny; czy są statyczne instancje 300/400/600/700
-   u autora (Impallari Type), czy generujemy je sami (to już zmiana pliku → klauzula Reserved Font Name, sprawdzić
-   OFL.txt rodziny)?
-3. **Nazwa** — `gofontsgo` czy węższa (`gooflfontsgo`)? Zakres to tylko kroje OFL.
-4. **Publikacja** — publiczne od v0.1.0? Redystrybucja OFL jest dozwolona; wpis w `polestorm/README.md` dopiero
-   przy upublicznieniu.
-5. **Adapter dla `gopdfgo`** — zostaje po stronie wywołującego (jedna pętla), czy `gopdfgo/htmlpdf` przyjmie
-   interfejs `NamedFont`?
-6. **Nazwa szerokości Encode Sans w PDF** (etap 2, wyszło 2026-12-06) — `htmlpdf.Font` ma tylko `Name` (do
-   komunikatów) i `Data`, więc silnik bierze nazwę rodziny z pliku, a pliki Encode Sans we wszystkich
-   szerokościach mówią „Encode Sans” (nameID 16; nameID 1: „Encode Sans SmCnd”, „Encode Sans Cnd”). Sprawdzić
-   w `tools/pdfcheck`, którą nazwą HTML wybiera szerokość w `htmlpdf`; jeśli nie „Encode Sans Semi Condensed”,
-   `PDFFonts` dokumentuje nazwę z pliku albo `gopdfgo` dostaje pole nazwy rodziny (decyzja w `gopdfgo`). Pliku
-   nie zmieniamy (Reserved Font Name).
+1. **Typeface sources** — from upstream releases (Noto: `notofonts/latin-greek-cyrillic`, a release with static
+   TTF; Encode Sans and JetBrains Mono: `google/fonts` or the authors' releases, directory `ofl/…`) or from
+   `google/fonts` alone for all? Establish which release the Noto Sans in xml.pro comes from (SHA-256 in
+   `xml.pro/internal/shop/fonts`).
+2. **Encode Sans** — `google/fonts` sometimes has it only as a variable font; are there static instances
+   300/400/600/700 from the author (Impallari Type), or do we make them ourselves (that changes the file → the
+   Reserved Font Name clause; check the family's OFL.txt)?
+3. **Name** — `gofontsgo` or a narrower one (`gooflfontsgo`)? The scope is OFL typefaces only.
+4. **Publication** — public from v0.1.0? Redistribution under the OFL is allowed; the entry in
+   `polestorm/README.md` only when public.
+5. **Adapter for `gopdfgo`** — stays on the caller's side (one loop), or does `gopdfgo/htmlpdf` accept a
+   `NamedFont` interface?
+6. **The name of the Encode Sans widths in PDF** (stage 2, came up on 2026-12-06) — `htmlpdf.Font` has only `Name`
+   (for messages) and `Data`, so the engine takes the family name from the file, and the Encode Sans files of
+   every width say "Encode Sans" (nameID 16; nameID 1: "Encode Sans SmCnd", "Encode Sans Cnd"). Check with
+   `tools/pdfcheck` which name selects the width in HTML in `htmlpdf`; if it is not "Encode Sans Semi
+   Condensed", `PDFFonts` documents the name from the file, or `gopdfgo` gets a family name field (a decision in
+   `gopdfgo`). The file is not changed (Reserved Font Name).
 
-## Ustalenia do pytań 1 i 2 (2026-12-06, przed decyzją z ADR 0002)
+## Findings for questions 1 and 2 (2026-12-06, before the decision of ADR 0002)
 
-- `google/fonts` ma **tylko fonty zmienne** dla Noto Sans, Noto Sans Mono, JetBrains Mono i zwykłego Encode Sans
-  (`NotoSans[wdth,wght].ttf`, `JetBrainsMono[wght].ttf`, `EncodeSans[wdth,wght].ttf`); statyczne pliki ma tylko
-  dla Encode Sans Condensed i Semi Condensed (z `impallari/Encode-Sans`, commit `370cdcc`, wersja sprzed 2020).
-  Jedno źródło `google/fonts` dla wszystkich odpada przy regule „tylko statyczne” (ADR 0001 pkt 4).
-- **Noto w xml.pro pochodzi z `notofonts/notofonts.github.io`, wariant `unhinted/ttf`**: SHA-256 NotoSans-Regular,
-  NotoSans-Bold i NotoSansMono-Regular zgodne bajt w bajt z plikami z gałęzi `main` (commit `bfc31afe57`,
-  2026-12-06); wersje w tablicy `name`: Noto Sans 2.015, Noto Sans Mono 2.014 (najnowsze wydania w
-  `notofonts/latin-greek-cyrillic`). Ten sam katalog ma pliki pojedynczo, więc `tools/fetchfonts` nie musi
-  pobierać archiwów wydań (117 MB i 32 MB).
-- **JetBrains Mono**: statyczne TTF w repozytorium autora, `fonts/ttf/`, tag `v2.304` (`cd5227b`).
-- **Encode Sans**: statyczne instancje są u autorów w dwóch wersjach: (a) `thundernixon/Encode-Sans`, commit
-  `6407de8` (źródło fontu zmiennego w `google/fonts`, 2020), `fonts/EncodeSans/static/`, 45 plików: 5 szerokości ×
-  9 grubości, wszystkie w rodzinie „Encode Sans” (np. `EncodeSans-SemiCondensedRegular.ttf`); (b)
-  `impallari/Encode-Sans` (2017), 45 plików w osobnych rodzinach („Encode Sans Condensed” …), te same co w
-  `google/fonts`. Licencja Encode Sans ma **Reserved Font Name „Encode Sans”**, więc własne instancje z fontu
-  zmiennego wymagałyby zmiany nazwy kroju — odpadają.
+- `google/fonts` has **only variable fonts** for Noto Sans, Noto Sans Mono, JetBrains Mono and the normal Encode
+  Sans (`NotoSans[wdth,wght].ttf`, `JetBrainsMono[wght].ttf`, `EncodeSans[wdth,wght].ttf`); it has static files
+  only for Encode Sans Condensed and Semi Condensed (from `impallari/Encode-Sans`, commit `370cdcc`, a version
+  from before 2020). `google/fonts` alone for all is out under the "static only" rule (ADR 0001 point 4).
+- **The Noto in xml.pro comes from `notofonts/notofonts.github.io`, variant `unhinted/ttf`**: the SHA-256 of
+  NotoSans-Regular, NotoSans-Bold and NotoSansMono-Regular match the files on branch `main` byte for byte
+  (commit `bfc31afe57`, 2026-12-06); versions in the `name` table: Noto Sans 2.015, Noto Sans Mono 2.014 (the
+  latest releases in `notofonts/latin-greek-cyrillic`). The same directory has the files one by one, so
+  `tools/fetchfonts` need not download the release archives (117 MB and 32 MB).
+- **JetBrains Mono**: static TTF in the author's repository, `fonts/ttf/`, tag `v2.304` (`cd5227b`).
+- **Encode Sans**: static instances exist at the authors' in two versions: (a) `thundernixon/Encode-Sans`, commit
+  `6407de8` (the source of the variable font in `google/fonts`, 2020), `fonts/EncodeSans/static/`, 45 files: 5
+  widths × 9 weights, all in the family "Encode Sans" (e.g. `EncodeSans-SemiCondensedRegular.ttf`); (b)
+  `impallari/Encode-Sans` (2017), 45 files in separate families ("Encode Sans Condensed" …), the same as in
+  `google/fonts`. The Encode Sans licence has the **Reserved Font Name "Encode Sans"**, so our own instances made
+  from the variable font would need a new typeface name — they are out.

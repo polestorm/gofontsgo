@@ -1,11 +1,10 @@
-# Wymagania: API i proces
+# Requirements: API and process
 
-Status: przyjęte
+Status: accepted
 
-| Id | Wymaganie |
+| Id | Requirement |
 |---|---|
-| API-001 | Każde przyjęte wymaganie z `requirements/` ma test, który się na nie powołuje (`REQ:`), a każde odwołanie wskazuje istniejące wymaganie; sprawdza to `TestRequirementsCovered`. |
-| API-002 | Moduł bez sekcji `require`, buduje się z `CGO_ENABLED=0`; kod biblioteki importuje tylko bibliotekę standardową i własne pakiety; żaden pakiet nie importuje `unsafe`; pakiet rodziny (każdy poza `fonts`, `fonts/…` i `internal/…`) importuje tylko `embed` i `github.com/polestorm/gofontsgo/fonts`, więc import jednej rodziny nie wciąga danych innej (K5); pakiet `fonts` nie importuje `os` ani `net/…` (dane dostaje od pakietów rodzin, serwer HTTP jest w `fonts/fontserver`, ADR 0003). Sprawdza `TestImports` i CI. |
-
-| API-004 | Błędy mają typ `*fonts.Error` ze stałym kodem (`errors.Is` porównuje kody); zbiór kodów w kodzie i w `docs/errors.md` jest ten sam (`TestErrorCatalog`). |
-| API-003 | Publiczne API każdego pakietu biblioteki zapisane we wzorcu `api/<pakiet>.txt` (deklaracje eksportowane, bez komentarzy); `TestAPISnapshot` porównuje wzorzec z kodem, zmiana wymaga `-update-api`. |
+| API-001 | Every accepted requirement in `requirements/` has a test that refers to it (`REQ:`), and every reference names an existing requirement; `TestRequirementsCovered` checks this. |
+| API-002 | The module has no `require` section and builds with `CGO_ENABLED=0`; library code imports only the standard library and its own packages; no package imports `unsafe`; a family package (any but `fonts`, `fonts/…` and `internal/…`) imports only `embed` and `github.com/polestorm/gofontsgo/fonts`, so importing one family does not pull in another one's data (K5); package `fonts` imports neither `os` nor `net/…` (it gets the data from the family packages; the HTTP server is in `fonts/fontserver`, ADR 0003). Checked by `TestImports` and CI. |
+| API-003 | The public API of every library package is kept in `api/<package>.txt` (exported declarations, without comments); `TestAPISnapshot` compares it with the code, and a change needs `-update-api`. |
+| API-004 | Errors are of type `*fonts.Error` with a stable code (`errors.Is` compares codes); the set of codes in the code and in `docs/errors.md` is the same (`TestErrorCatalog`). |

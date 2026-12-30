@@ -6,12 +6,12 @@ import (
 	"strconv"
 )
 
-// Tablica cmap według specyfikacji OpenType, rozdział „cmap — Character to Glyph Index Mapping Table”.
-// Czytamy jedną podtablicę Unicode, w kolejności: (3,10) i (0,4) w formacie 12 (cały Unicode), potem (3,1)
-// i (0,3) w formacie 4 (BMP). Cała podtablica jest sprawdzana przy odczycie, także każdy wynikowy numer glifu
-// względem maxp.numGlyphs, więc późniejsze wyszukiwanie nie może trafić poza dane.
+// The cmap table per the OpenType specification, chapter "cmap — Character to Glyph Index Mapping Table".
+// One Unicode subtable is read, in this order: (3,10) and (0,4) in format 12 (all of Unicode), then (3,1)
+// and (0,3) in format 4 (BMP). The whole subtable is checked when read, every resulting glyph index included,
+// against maxp.numGlyphs, so a later lookup cannot reach outside the data.
 
-// charMap to sprawdzona podtablica: rune → numer glifu (0 = brak glifu).
+// charMap is a checked subtable: rune → glyph index (0 = no glyph).
 type charMap interface {
 	glyph(r rune) uint32
 }
@@ -55,7 +55,7 @@ func parseCmap(data []byte) (charMap, error) {
 	if 4+8*n > len(t) {
 		return nil, fail(codeCmapCorrupt, "cmap encoding records do not fit the table")
 	}
-	// offsets[k] to przesunięcie podtablicy dla k-tej pary z preferred; 0 = brak.
+	// offsets[k] is the offset of the subtable for the k-th pair of preferred; 0 = none.
 	preferred := [...]struct{ platform, encoding, format uint16 }{
 		{3, 10, 12}, {0, 4, 12}, {3, 1, 4}, {0, 3, 4},
 	}
@@ -92,11 +92,11 @@ func parseCmap(data []byte) (charMap, error) {
 	return nil, fail(codeCmapMissing, "no Unicode cmap subtable (3,10), (0,4), (3,1) or (0,3)")
 }
 
-// format4 to podtablica segmentowa (BMP): segmenty [start, end] rosnące, ostatni kończy się na 0xFFFF.
+// format4 is a segmented subtable (BMP): segments [start, end] increasing, the last one ends at 0xFFFF.
 type format4 struct {
-	sub                          []byte // podtablica obcięta do pola length
+	sub                          []byte // the subtable cut to its length field
 	end, start, delta, rangeOffs []uint16
-	rangePos                     int // przesunięcie tablicy idRangeOffset w sub
+	rangePos                     int // offset of the idRangeOffset array in sub
 }
 
 func parseFormat4(sub []byte, numGlyphs int) (charMap, error) {
@@ -133,13 +133,13 @@ func parseFormat4(sub []byte, numGlyphs int) (charMap, error) {
 			return nil, fail(codeCmapCorrupt, "format 4 segment "+strconv.Itoa(i)+" is empty, unordered or overlaps the previous one")
 		}
 		if ro := int(m.rangeOffs[i]); ro != 0 {
-			// glyphIdArray adresowany względem pola idRangeOffset[i]; cały zakres segmentu musi leżeć w podtablicy.
+			// glyphIdArray is addressed from the field idRangeOffset[i]; the whole segment range must lie in the subtable.
 			last := m.rangePos + 2*i + ro + 2*int(m.end[i]-m.start[i])
 			if ro%2 != 0 || last+2 > length {
 				return nil, fail(codeCmapCorrupt, "format 4 segment "+strconv.Itoa(i)+" points outside the glyph array")
 			}
 		}
-		// Segment 0xFFFF bywa tylko znacznikiem końca; sprawdzamy numery glifów każdego znaku segmentu.
+		// Segment 0xFFFF is often only an end marker; the glyph index of every character of a segment is checked.
 		for c := int(m.start[i]); c <= int(m.end[i]); c++ {
 			if g := m.lookup(i, uint16(c)); int(g) >= numGlyphs {
 				return nil, fail(codeCmapCorrupt, "format 4 maps U+"+strconv.FormatInt(int64(c), 16)+" to a glyph beyond maxp.numGlyphs")
@@ -151,7 +151,7 @@ func parseFormat4(sub []byte, numGlyphs int) (charMap, error) {
 
 func (m *format4) lookup(i int, c uint16) uint16 {
 	if m.rangeOffs[i] == 0 {
-		return c + m.delta[i] // modulo 65536, jak w specyfikacji
+		return c + m.delta[i] // modulo 65536, as in the specification
 	}
 	pos := m.rangePos + 2*i + int(m.rangeOffs[i]) + 2*int(c-m.start[i])
 	g := binary.BigEndian.Uint16(m.sub[pos:])
@@ -173,7 +173,7 @@ func (m *format4) glyph(r rune) uint32 {
 	return uint32(m.lookup(i, c))
 }
 
-// format12 to grupy sekwencyjne [startChar, endChar] → startGlyph…, rosnące i rozłączne.
+// format12 holds sequential groups [startChar, endChar] → startGlyph…, increasing and disjoint.
 type format12 struct {
 	start, end, glyph0 []uint32
 }

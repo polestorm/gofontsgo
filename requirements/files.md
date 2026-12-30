@@ -1,11 +1,11 @@
-# Wymagania: pliki fontów
+# Requirements: font files
 
-Status: przyjęte
+Status: accepted
 
-| Id | Wymaganie |
+| Id | Requirement |
 |---|---|
-| FILE-001 | Każdy plik katalogu rodziny (poza `*.go` i `manifest.json`) ma wpis w jej `manifest.json`: nazwa, adres `raw.githubusercontent.com` przypięty do pełnego commitu, SHA-256; test liczy SHA-256 pliku na dysku i bajtów osadzonych w programie i porównuje z manifestem; plik bez wpisu albo wpis bez pliku jest błędem; `Family.Source` wskazuje repozytorium i commit plików krojów (K1, `TestManifest`). |
-| FILE-002 | `tools/fetchfonts` pobiera każdy plik z adresu z manifestu i sprawdza SHA-256; różnica kończy narzędzie błędem (K1). |
-| FILE-003 | Pliki są niezmienione: bez podzbiorów, konwersji i zmiany nazw kroju (klauzula Reserved Font Name OFL nie wchodzi w grę); wynika z FILE-001 i FILE-002. |
-| FILE-004 | Każda rodzina ma obok plików `OFL.txt` z kopią licencji i notą praw autorskich ze źródła; `Family.License` zwraca ten tekst; `NOTICE` wymienia każdą rodzinę z autorami i licencją (K6, test). |
-| FILE-005 | Tylko statyczne TTF/OTF: plik z tablicą `fvar` nie przechodzi testu, a WOFF, WOFF2 i kolekcje TTC kończą odczyt błędem `SFNT_HEADER` (ADR 0001 pkt 4); waga i kursywa opisane w pakiecie rodziny zgadzają się z tablicą `OS/2` pliku (`TestStaticFaces`). |
+| FILE-001 | Every file of a family directory (except `*.go` and `manifest.json`) has an entry in its `manifest.json`: name, `raw.githubusercontent.com` address pinned to a full commit, SHA-256; the test computes the SHA-256 of the file on disk and of the bytes embedded in the program and compares them with the manifest; a file without an entry or an entry without a file is an error; `Family.Source` names the repository and commit of the face files (K1, `TestManifest`). |
+| FILE-002 | `tools/fetchfonts` downloads every file from the address in the manifest and checks its SHA-256; a difference makes the tool fail (K1). |
+| FILE-003 | The files are unchanged: no subsetting, no conversion and no renaming of the typeface (the Reserved Font Name clause of the OFL does not come into play); follows from FILE-001 and FILE-002. |
+| FILE-004 | Every family has next to its files an `OFL.txt` with a copy of the licence and the copyright notice from the source; `Family.License` returns that text; `NOTICE` names every family with its authors and licence (K6, test). |
+| FILE-005 | Static TTF/OTF only: a file with an `fvar` table fails the test, and WOFF, WOFF2 and TTC collections end reading with `SFNT_HEADER` (ADR 0001 point 4); the weight and style given in the family package agree with the file's `OS/2` table (`TestStaticFaces`). |

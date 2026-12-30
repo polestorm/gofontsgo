@@ -11,8 +11,8 @@ import (
 	"testing"
 )
 
-// TestRun sprawdza narzędzie na serwerze testowym: zgodny plik przechodzi (a z -write jest zapisany), plik
-// o innej sumie z serwera albo w repozytorium kończy narzędzie błędem.
+// TestRun checks the tool against a test server: a matching file passes (and with -write is stored), a file
+// with another sum from the server or in the repository makes the tool fail.
 // REQ: FILE-002
 func TestRun(t *testing.T) {
 	content := []byte("font bytes")

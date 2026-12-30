@@ -17,8 +17,8 @@ import (
 
 var updateAPI = flag.Bool("update-api", false, "rewrite api/*.txt from the code")
 
-// TestAPISnapshot: publiczne API każdego pakietu biblioteki (deklaracje eksportowane, bez komentarzy) jest
-// zapisane we wzorcu api/<pakiet>.txt; zmiana API wymaga świadomego -update-api i jest widoczna w diffie.
+// TestAPISnapshot: the public API of each library package (exported declarations, without comments) is kept
+// in api/<package>.txt; an API change needs a deliberate -update-api and shows in the diff.
 // REQ: API-003
 func TestAPISnapshot(t *testing.T) {
 	var pkgs []string
@@ -64,7 +64,7 @@ func TestAPISnapshot(t *testing.T) {
 	}
 }
 
-// apiOf wypisuje eksportowane deklaracje pakietu w stałej kolejności, bez komentarzy i bez treści funkcji.
+// apiOf lists the exported declarations of a package in a fixed order, without comments or function bodies.
 func apiOf(t *testing.T, dir string) string {
 	fset := token.NewFileSet()
 	parsed, err := parser.ParseDir(fset, dir, func(fi os.FileInfo) bool { return !strings.HasSuffix(fi.Name(), "_test.go") }, 0)

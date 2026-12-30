@@ -62,7 +62,7 @@ func Handler(families ...fonts.Family) http.Handler {
 		h.Set("Cache-Control", "public, max-age=31536000, immutable")
 		h.Set("ETag", f.etag)
 		h.Set("X-Content-Type-Options", "nosniff")
-		// Bez czasu modyfikacji: o świeżości decyduje ETag; ServeContent obsługuje If-None-Match, Range i HEAD.
+		// No modification time: the ETag decides freshness; ServeContent handles If-None-Match, Range and HEAD.
 		http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(f.data))
 	})
 }

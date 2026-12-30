@@ -49,7 +49,7 @@ var ours = []fonts.Family{
 	encodesanscondensed.Family, jetbrainsmono.Family,
 }
 
-// goFonts to kroje Go fonts jako jedna rodzina na pakiet x/image (wagi i style nie mają tu znaczenia).
+// goFonts holds the Go fonts as one family, one face per x/image package (weights and styles do not matter here).
 var goFonts = fonts.Family{Name: "Go fonts (gofont)", Faces: []fonts.Face{
 	{FileName: "Go-Regular.ttf", Data: goregular.TTF},
 	{FileName: "Go-Italic.ttf", Data: goitalic.TTF},
@@ -143,7 +143,7 @@ func run(w io.Writer) error {
 	return nil
 }
 
-// crossCheck porównuje dla każdego punktu kodowego odpowiedź fonts.Covers z GlyphIndex z x/image/font/sfnt.
+// crossCheck compares, for every code point, the answer of fonts.Covers with GlyphIndex of x/image/font/sfnt.
 func crossCheck(face fonts.Face) (mapped, same, diff int, err error) {
 	f, err := sfnt.Parse(face.Data)
 	if err != nil {

@@ -1,6 +1,6 @@
-// Package project trzyma testy całego repozytorium, a nie jednego pakietu: pokrycie wymagań i importy
-// biblioteki, a od etapu 1 także wzorce API i katalog błędów. Pakiet ma tylko pliki testów; ścieżki w testach
-// są liczone od katalogu głównego repozytorium, do którego TestMain przechodzi. Wzór: gonbpratesgo.
+// Package project holds the tests of the whole repository rather than of one package: requirement coverage,
+// the library's imports and the API snapshots. The package has only test files; paths in the tests are
+// relative to the repository root, which TestMain changes to. Model: gonbpratesgo.
 package project
 
 import (
@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// root to katalog główny repozytorium jako ścieżka bezwzględna.
+// root is the repository root as an absolute path.
 var root string
 
 func TestMain(m *testing.M) {

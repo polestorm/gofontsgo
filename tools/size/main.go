@@ -41,7 +41,7 @@ var cases = []Case{
 	{"fonts/fontserver + jetbrainsmono", []string{"fonts/fontserver", "jetbrainsmono"}, "fontserver.Handler(jetbrainsmono.Family) != nil", glob("jetbrainsmono")},
 }
 
-// glob to pliki osadzone przez pakiet rodziny: fonty i OFL.txt (licencja jest osadzona raz na pakiet).
+// glob lists the files a family package embeds: fonts and OFL.txt (the licence is embedded once per package).
 func glob(dir string) []string { return []string{dir + "/*.ttf", dir + "/*.otf", dir + "/OFL.txt"} }
 
 // Result is the measurement of one case.
@@ -73,7 +73,7 @@ func main() {
 	report(w, results, base)
 }
 
-// Measure buduje program bazowy i program każdego przypadku i zwraca wyniki oraz rozmiar programu bazowego.
+// Measure builds the base program and one program per case and returns the results and the base size.
 func Measure(root string, cs []Case) ([]Result, int64, error) {
 	root, err := filepath.Abs(root)
 	if err != nil {

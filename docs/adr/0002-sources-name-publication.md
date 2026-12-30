@@ -1,31 +1,34 @@
-# 0002 Źródła krojów, nazwa, publikacja, połączenie z gopdfgo
+# 0002 Typeface sources, name, publication, link with gopdfgo
 
-Status: przyjęta · 2026-12-06 (decyzja właściciela z 2026-12-06: „wybierz prostszą wersję” — przyjęte
-rekomendacje do pytań 1–5 z `open-questions.md`; ustalenia, na których się opierają, są tam w sekcji
-„Ustalenia do pytań 1 i 2”).
+Status: accepted · 2026-12-06 (owner's decision of 2026-12-06: "choose the simpler version" — the
+recommendations for questions 1–5 of `open-questions.md` accepted; the findings they rest on are there in the
+section "Findings for questions 1 and 2").
 
-## Decyzja
+## Decision
 
-1. **Źródłem każdej rodziny jest repozytorium jej autorów**, plik po pliku, adres przypięty do pełnego commitu;
-   manifest ma jedną sumę SHA-256 na plik, `tools/fetchfonts` pobiera pliki pojedynczo (bez archiwów wydań):
+1. **Each family comes from its authors' repository**, file by file, with the address pinned to a full commit;
+   the manifest has one SHA-256 per file, and `tools/fetchfonts` downloads the files one by one (no release
+   archives):
 
-   | Rodzina | Repozytorium | Commit | Katalog |
+   | Family | Repository | Commit | Directory |
    |---|---|---|---|
    | Noto Sans, Noto Sans Mono | `notofonts/notofonts.github.io` | `bfc31afe577504bc57290a92d067747a4331e3a3` | `fonts/NotoSans/unhinted/ttf/`, `fonts/NotoSansMono/unhinted/ttf/` |
-   | Encode Sans (trzy szerokości) | `thundernixon/Encode-Sans` | `6407de854a4dc3bfbe2160a11c5b57f5a1baf3bc` | `fonts/EncodeSans/static/` |
+   | Encode Sans (three widths) | `thundernixon/Encode-Sans` | `6407de854a4dc3bfbe2160a11c5b57f5a1baf3bc` | `fonts/EncodeSans/static/` |
    | JetBrains Mono | `JetBrains/JetBrainsMono` | `cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9` (tag `v2.304`) | `fonts/ttf/` |
 
-   Noto z tego źródła to te same bajty co w xml.pro i ksefbridge (sprawdzone 2026-12-06), więc przejście
-   konsumentów nie zmienia ich PDF-ów. `google/fonts` odpada: ma te rodziny tylko jako fonty zmienne.
-2. **Encode Sans z jednej wersji (`thundernixon`, 2020)** we wszystkich trzech szerokościach: spójne metryki
-   i ten sam wygląd co font zmienny w Google Fonts, z którego GUI korzysta dziś. W plikach wszystkie szerokości
-   należą do rodziny „Encode Sans”; moduł nadaje w `@font-face` i w `PDFFonts` nazwy „Encode Sans”, „Encode Sans
-   Semi Condensed”, „Encode Sans Condensed” (nazwa w CSS jest nasza, plik zostaje bez zmian, więc Reserved Font
-   Name nie wchodzi w grę). Wersja `impallari` (2017) odpada: starsza i inna niż font zmienny.
-3. **Nazwa zostaje `gofontsgo`.** Zakres v0.1.0 to kroje OFL; krój na innej wolnej licencji wymagałby tylko
-   zmiany opisu.
-4. *(Zastąpione przez ADR 0004 z 2026-12-06: na razie prywatne.)* **Publiczne od v0.1.0**: wtedy pełne README z porównaniem z pomiarów etapu 3, repozytorium publiczne
-   z tematem `gogo`, wpis w `polestorm/README.md` — nie wcześniej.
-5. **Połączenie z `gopdfgo` po stronie wywołującego**: `PDFFonts` zwraca `[]fonts.NamedFont`, konsument
-   przepisuje je na `[]htmlpdf.Font` pętlą; `gopdfgo` bez zmian. Adapter wraca pod rozwagę przy trzecim
-   konsumencie.
+   Noto from this source is the same bytes as in xml.pro and ksefbridge (checked 2026-12-06), so moving the
+   consumers does not change their PDFs. `google/fonts` is out: it has these families only as variable fonts.
+2. **Encode Sans from one version (`thundernixon`, 2020)** in all three widths: consistent metrics and the same
+   look as the variable font on Google Fonts that the GUI uses today. Inside the files all widths belong to the
+   family "Encode Sans"; the module names them "Encode Sans", "Encode Sans Semi Condensed" and "Encode Sans
+   Condensed" in `@font-face` and `PDFFonts` (the CSS name is ours and the file stays unchanged, so the Reserved
+   Font Name clause does not come into play). The `impallari` version (2017) is out: older and different from the
+   variable font.
+3. **The name stays `gofontsgo`.** The scope of v0.1.0 is OFL typefaces; a typeface under another free licence
+   would only need a change of the description.
+4. *(Replaced by ADR 0004 of 2026-12-06: private for now.)* **Public from v0.1.0**: then a full README with the
+   comparison from the stage 3 measurements, a public repository with the `gogo` topic, an entry in
+   `polestorm/README.md` — not earlier.
+5. **The link with `gopdfgo` is on the caller's side**: `PDFFonts` returns `[]fonts.NamedFont`, the consumer
+   turns it into `[]htmlpdf.Font` with a loop; `gopdfgo` unchanged. An adapter is reconsidered with a third
+   consumer.

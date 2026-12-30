@@ -1,54 +1,59 @@
-# 0001 Zakres i kryteria gotowości
+# 0001 Scope and acceptance criteria
 
-Status: przyjęta · 2026-12-06 (przygotowana w sesji ksefbridge; decyzja Michała z 2026-12-06, że moduł powstaje;
-przyjęta bez zmian decyzją właściciela z 2026-12-06 na końcu etapu 0). Pytania otwarte z
-`open-questions.md` rozstrzygamy w etapie 1.
+Status: accepted · 2026-12-06 (prepared in the ksefbridge session; owner's decision of 2026-12-06 that the
+module is made; accepted unchanged by the owner's decision of 2026-12-06 at the end of stage 0). The open
+questions in `open-questions.md` are settled in stage 1.
 
-## Kontekst
+## Context
 
-Programy rodziny drukują PDF w czystym Go (`gopdfgo/htmlpdf`, bez czcionek systemu) i serwują strony HTML
-z lokalnego serwera, często bez dostępu do internetu (VM klienta) i z CSP `default-src 'self'`. Oba potrzebują
-fontu wbudowanego w program. Dziś xml.pro i ksefbridge trzymają po kopii Noto Sans z ręcznie pisanym
-`@font-face` w base64 i listą `htmlpdf.Font`. Kolejne kroje (Encode Sans, szerokości Encode Sans dla GUI ksefbridge) mnożyłyby
-kopie. Wybór kroju wymaga też wiedzy, czy ma polskie znaki — Orbitron (logo StormHorizon) ich nie ma.
+The family's programs print PDF in pure Go (`gopdfgo/htmlpdf`, without system fonts) and serve HTML pages from a
+local server, often without internet access (a customer's VM) and with a CSP of `default-src 'self'`. Both need a
+font embedded in the program. Today xml.pro and ksefbridge each keep a copy of Noto Sans with a hand-written
+base64 `@font-face` and a list of `htmlpdf.Font`. More typefaces (Encode Sans, its widths for the ksefbridge GUI)
+would multiply the copies. Choosing a typeface also needs to know whether it has Polish letters — Orbitron (the
+StormHorizon logo font) does not.
 
-## Decyzja
+## Decision
 
-1. **Moduł `github.com/polestorm/gofontsgo`**, bez zależności, bez cgo, przeznaczony do publikacji.
-2. **Pakiet na rodzinę krojów** (`notosans`, `notosansmono`, `encodesans`, `jetbrainsmono`, …), każdy z własnym `//go:embed`. Program
-   dostaje w `.exe` tylko kroje z pakietów, które importuje (Noto Sans Regular + Bold ≈ 0,86 MB).
-3. **Wspólny pakiet `fonts`** z typami i operacjami, bez osadzonych danych:
+1. **Module `github.com/polestorm/gofontsgo`**, without dependencies, without cgo, meant to be published.
+2. **One package per typeface family** (`notosans`, `notosansmono`, `encodesans`, `jetbrainsmono`, …), each with
+   its own `//go:embed`. A program carries only the faces of the packages it imports (Noto Sans Regular + Bold
+   ≈ 0.86 MB).
+3. **A shared package `fonts`** with types and operations, without embedded data:
    - `Family{Name, Faces []Face, License, Source}`, `Face{Weight, Style, FileName, Data}`;
-   - `CSSDataURL(families...)` — `@font-face` z `data:` (strona samowystarczalna, np. wejście `ksefview`
-     do PDF);
-   - `Handler(families...)` + `CSSURL(prefix, families...)` — font jako zasób HTTP z długim cache
-     (GUI: przeglądarka pobiera raz, strona lżejsza niż z base64; zgodne z CSP `'self'`);
-   - `PDFFonts(families...) []NamedFont{Name, Data}` — kształt zgodny z `htmlpdf.Font` bez zależności od
-     `gopdfgo` (konwersja w jednej linii u wywołującego; ewentualny adapter w `gopdfgo`, nie tutaj);
-   - `Covers(face, runes)` / zestawy znaków (`Polish`, `Latin1`, `Currency` …) — odczyt tablicy `cmap` TTF/OTF
-     własnym małym parserem (formaty 4 i 12).
-4. **Tylko statyczne TTF/OTF** (bez fontów zmiennych i WOFF2): `gopdfgo` ma fonty zmienne i WOFF2 w „powinien”
-   (`gopdfgo/docs/scope.md`), a przeglądarki czytają TTF.
-5. **Pliki niezmienione**, z licencją OFL i manifestem pochodzenia (adres, commit / wydanie, SHA-256);
-   `tools/fetchfonts` odtwarza i sprawdza.
-6. Pierwsze kroje — zestaw sprawdzony w xml.pro: **Noto Sans** (Regular, Bold, Italic, BoldItalic) i **Noto Sans
-   Mono** (dokumenty, faktury, PDF e-SF; dziś kopie w `xml.pro/internal/esfpdf/fonts` i `internal/shop/fonts`),
-   **Encode Sans** (300–600; GUI), **Encode Sans Semi Condensed** (400–600; gęste tabele), **Encode Sans
-   Condensed** (400, 600; liczby i daty), **JetBrains Mono** (400; stała szerokość). Orbitron odpada (brak polskich
-   znaków, decyzja Michała 2026-12-06).
+   - `CSSDataURL(families...)` — `@font-face` with `data:` (a self-contained page, e.g. the input of
+     `ksefview` to PDF);
+   - `Handler(families...)` + `CSSURL(prefix, families...)` — the font as an HTTP resource with a long cache
+     (GUI: the browser downloads it once, the page is lighter than with base64; compatible with CSP `'self'`);
+   - `PDFFonts(families...) []NamedFont{Name, Data}` — the shape of `htmlpdf.Font` without depending on
+     `gopdfgo` (one-line conversion by the caller; a possible adapter belongs in `gopdfgo`, not here);
+   - `Covers(face, runes)` / character sets (`Polish`, `Latin1`, `Currency` …) — reading the `cmap` table of
+     TTF/OTF with a small parser of our own (formats 4 and 12).
+4. **Static TTF/OTF only** (no variable fonts, no WOFF2): `gopdfgo` has variable fonts and WOFF2 as "should"
+   (`gopdfgo/docs/scope.md`), and browsers read TTF.
+5. **Unchanged files**, with the OFL licence and a manifest of origin (address, commit / release, SHA-256);
+   `tools/fetchfonts` reproduces and checks them.
+6. The first typefaces — the set proven in xml.pro: **Noto Sans** (Regular, Bold, Italic, BoldItalic) and **Noto
+   Sans Mono** (documents, invoices, e-SF PDF; today copies in `xml.pro/internal/esfpdf/fonts` and
+   `internal/shop/fonts`), **Encode Sans** (300–600; GUI), **Encode Sans Semi Condensed** (400–600; dense
+   tables), **Encode Sans Condensed** (400, 600; numbers and dates), **JetBrains Mono** (400; fixed width).
+   Orbitron is dropped (no Polish letters, owner's decision of 2026-12-06).
 
-## Kryteria gotowości v0.1.0
+Later changes: point 3 — `Handler` and `CSSURL` moved to `fonts/fontserver` (ADR 0003); point 1 — the
+repository stays private for now (ADR 0004).
 
-| # | Kryterium | Gdzie mierzone | ROADIE |
+## Acceptance criteria for v0.1.0
+
+| # | Criterion | Measured by | ROADIE |
 |---|---|---|---|
-| K1 | każdy plik zgodny z manifestem (SHA-256), `tools/fetchfonts` odtwarza go ze źródła | test, narzędzie | R |
-| K2 | każdy krój pokrywa zadeklarowany zestaw znaków (Noto Sans, Encode Sans: polskie litery, „”, –, …, €); każdy krój deklaruje zestaw, a test sprawdza go na pliku | `TestCoverage` | D |
-| K3 | `cmap` z wrogiego pliku: błąd ze stałym kodem, bez paniki; fuzzing parsera ≥ 24 h rdzenia | testy, kolejka M5 Pro / M6 | I |
-| K4 | PDF z `gopdfgo/htmlpdf` z fontem z modułu zawiera polskie znaki (test w `tools/`, osobny moduł, żeby nie dokładać zależności) | `tools/pdfcheck` | R |
-| K5 | zero zależności, `CGO_ENABLED=0`, import jednej rodziny nie wciąga danych innych (pomiar rozmiaru binarki) | CI, `TestImports`, `tools/size` | E |
-| K6 | każdy plik licencji (OFL.txt) przy swojej rodzinie, NOTICE z listą krojów i ich autorów | przegląd, test | O |
-| K7 | README i dokumentacja według reguł rodziny; porównanie z `golang.org/x/image/font/gofont` (Go fonts, BSD), `go-opentype/fonts`, ręczną kopią + base64 | przegląd | O |
+| K1 | every file matches the manifest (SHA-256), `tools/fetchfonts` reproduces it from the source | test, tool | R |
+| K2 | every face covers its declared character set (Noto Sans, Encode Sans: Polish letters, „”, –, …, €); every face declares a set and a test checks it on the file | `TestCoverage` | D |
+| K3 | `cmap` from a hostile file: an error with a stable code, no panic; fuzzing of the parser ≥ 24 core-hours | tests, M5 Pro / M6 queue | I |
+| K4 | a PDF from `gopdfgo/htmlpdf` with a font of the module contains the Polish letters (a test in `tools/`, a separate module, so the library gets no dependency) | `tools/pdfcheck` | R |
+| K5 | no dependencies, `CGO_ENABLED=0`, importing one family does not pull in another one's data (binary size measured) | CI, `TestImports`, `tools/size` | E |
+| K6 | every licence file (OFL.txt) next to its family, NOTICE with the list of typefaces and their authors | review, test | O |
+| K7 | README and documentation by the family rules; comparison with `golang.org/x/image/font/gofont` (Go fonts, BSD), `go-opentype/fonts`, a hand-made copy + base64 | review | O |
 
-## Poza zakresem v0.1.0
+## Out of scope for v0.1.0
 
-Podzbiory fontów (robi je silnik PDF), kształtowanie tekstu, rysowanie, szukanie fontów systemu, ikony.
+Font subsetting (the PDF engine does it), text shaping, rendering, looking up system fonts, icons.

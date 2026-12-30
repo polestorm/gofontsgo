@@ -5,14 +5,14 @@ import (
 	"sort"
 )
 
-// Budowniczy małych plików sfnt do testów: pozwala złożyć poprawny plik i psuć go po kawałku.
+// Builder of small sfnt files for tests: makes a valid file that tests can damage piece by piece.
 
 type tableData struct {
 	tag  string
 	data []byte
 }
 
-// buildFont składa katalog tablic i tablice (wyrównane do 4 bajtów) w kolejności znaczników.
+// buildFont assembles the table directory and the tables (aligned to 4 bytes) in tag order.
 func buildFont(version uint32, tables ...tableData) []byte {
 	sort.Slice(tables, func(i, j int) bool { return tables[i].tag < tables[j].tag })
 	n := len(tables)
@@ -66,7 +66,7 @@ func cmapTable(recs ...encRecord) tableData {
 	return tableData{"cmap", b}
 }
 
-// seg4 to segment formatu 4: glyphs == nil oznacza idRangeOffset 0 (sama delta).
+// seg4 is a format 4 segment: glyphs == nil means idRangeOffset 0 (delta only).
 type seg4 struct {
 	start, end uint16
 	delta      uint16
@@ -78,7 +78,7 @@ func format4Sub(segs ...seg4) []byte {
 	b := make([]byte, 16+4*segX2)
 	binary.BigEndian.PutUint16(b, 4)
 	binary.BigEndian.PutUint16(b[6:], uint16(segX2))
-	k := 0 // pozycja w glyphIdArray (w elementach)
+	k := 0 // position in glyphIdArray (in elements)
 	var arr []byte
 	for i, s := range segs {
 		binary.BigEndian.PutUint16(b[14+2*i:], s.end)
@@ -112,7 +112,7 @@ func format12Sub(groups ...group12) []byte {
 	return b
 }
 
-// sampleFormat4 mapuje A–C → 1–3 (delta), a → 5 i b → 0 (glyphIdArray), terminator 0xFFFF.
+// sampleFormat4 maps A–C → 1–3 (delta), a → 5 and b → 0 (glyphIdArray), terminator 0xFFFF.
 func sampleFormat4() []byte {
 	return format4Sub(
 		seg4{start: 'A', end: 'C', delta: d16(1 - 'A')},
@@ -121,7 +121,7 @@ func sampleFormat4() []byte {
 	)
 }
 
-// sampleFormat12 mapuje A–C → 1–3 i U+1F600–U+1F601 → 7–8.
+// sampleFormat12 maps A–C → 1–3 and U+1F600–U+1F601 → 7–8.
 func sampleFormat12() []byte {
 	return format12Sub(group12{'A', 'C', 1}, group12{0x1F600, 0x1F601, 7})
 }
@@ -131,5 +131,5 @@ func sampleFont() []byte {
 		cmapTable(encRecord{3, 1, sampleFormat4()}, encRecord{3, 10, sampleFormat12()}))
 }
 
-// d16 zamienia deltę na uint16 modulo 65536, jak zapisuje ją format 4.
+// d16 turns a delta into uint16 modulo 65536, as format 4 stores it.
 func d16(v int) uint16 { return uint16(v) }

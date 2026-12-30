@@ -36,7 +36,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go }}
-          cache: false # moduł nie ma zależności, więc nie ma go.sum
+          cache: false # the module has no dependencies, so there is no go.sum
       - name: gofmt
         if: matrix.os == 'ubuntu-latest'
         run: test -z "$(gofmt -l .)"

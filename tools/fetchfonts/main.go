@@ -43,8 +43,8 @@ func main() {
 	}
 }
 
-// run sprawdza wszystkie manifesty w katalogach pierwszego poziomu pod root; zwraca błąd, gdy choć jeden plik
-// się nie zgadza, ale sprawdza wszystkie, żeby raport był pełny.
+// run checks every manifest in the first-level directories under root; it fails when any file does not
+// match, but checks them all so that the report is complete.
 func run(root string, client *http.Client, write bool, log io.Writer) error {
 	manifests, err := filepath.Glob(filepath.Join(root, "*", "manifest.json"))
 	if err != nil {

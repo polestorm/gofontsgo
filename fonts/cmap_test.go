@@ -103,7 +103,7 @@ func TestCovers(t *testing.T) {
 		if len(r) == 0 || len(r) != len(dedupe(r)) {
 			t.Errorf("%s: empty or with repeated characters", s.Name)
 		}
-		r[0] = 'X' // kopia: zmiana nie dotyka zestawu
+		r[0] = 'X' // a copy: the change does not touch the set
 		if s.Runes()[0] == 'X' && s.Chars[0] != 'X' {
 			t.Errorf("%s: Runes shares memory", s.Name)
 		}
@@ -157,7 +157,7 @@ func TestHostileFiles(t *testing.T) {
 	font := func(subs ...encRecord) []byte { return buildFont(versionTrueType, maxp(10), cmapTable(subs...)) }
 	f4, f12 := sampleFormat4(), sampleFormat12()
 	good := font(encRecord{3, 1, f4})
-	// Katalog tablic: rekord i-ty zaczyna się od 12+16*i; tablice w kolejności cmap, maxp.
+	// Table directory: record i starts at 12+16*i; tables in the order cmap, maxp.
 	cmapOff := int(binary.BigEndian.Uint32(good[12+8:]))
 	cases := []struct {
 		name string
@@ -200,12 +200,12 @@ func TestHostileFiles(t *testing.T) {
 			t.Errorf("%s: error = %v, want code %s", c.name, err, c.code)
 		}
 	}
-	// Każdy przedrostek poprawnego pliku: błąd ze znanym kodem albo poprawny odczyt, nigdy panika.
+	// Every prefix of a valid file: an error with a known code or a valid read, never a panic.
 	full := sampleFont()
 	for n := 0; n < len(full); n++ {
 		_, err := parseCmap(full[:n])
 		if err == nil {
-			continue // przedrostek bez samego wyrównania po ostatniej tablicy jest poprawnym plikiem
+			continue // a prefix that lacks only the padding after the last table is a valid file
 		}
 		var e *Error
 		if !errors.As(err, &e) || !slices.Contains(allCodes, e.Code) {
@@ -214,8 +214,8 @@ func TestHostileFiles(t *testing.T) {
 	}
 }
 
-// FuzzCmap: dowolne bajty dają błąd ze znanym kodem albo mapę, której wyszukiwanie nie panikuje
-// i zwraca numery glifów mniejsze niż maxp.numGlyphs.
+// FuzzCmap: any bytes give an error with a known code or a map whose lookup does not panic
+// and returns glyph indexes below maxp.numGlyphs.
 // REQ: CMAP-003
 func FuzzCmap(f *testing.F) {
 	f.Add(sampleFont())

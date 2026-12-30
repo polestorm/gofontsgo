@@ -5,8 +5,8 @@ import (
 	"testing"
 )
 
-// TestCrossCheck: parser cmap pakietu fonts i x/image/font/sfnt (czarna skrzynka) dają tę samą odpowiedź
-// „znak ma glif” dla każdego punktu kodowego każdego osadzonego pliku.
+// TestCrossCheck: the cmap reader of package fonts and x/image/font/sfnt (a black box) give the same answer
+// "the character has a glyph" for every code point of every embedded file.
 // REQ: CMAP-006
 func TestCrossCheck(t *testing.T) {
 	if testing.Short() {

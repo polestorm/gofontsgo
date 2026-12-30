@@ -37,11 +37,11 @@ import (
 	"github.com/polestorm/gopdfgo/htmlpdf"
 )
 
-// sample to tekst sprawdzany w każdym kroju: polskie litery, cudzysłowy, myślnik, wielokropek, waluty.
+// sample is the text checked in every face: Polish letters, quotation marks, a dash, an ellipsis, currencies.
 const sample = "Zażółć gęślą jaźń. ZAŻÓŁĆ GĘŚLĄ JAŹŃ — „cytat” ‘a’ «b» … 12,50 € 3 £ 4 $ 5 ¥"
 
-// families to wszystkie rodziny z nazwą rodziny zapisaną w plikach (tak wybiera je htmlpdf z Options.Fonts)
-// i z font-stretch, które wybiera szerokość.
+// families lists every family with the family name stored in its files (htmlpdf picks them by it from
+// Options.Fonts) and the font-stretch that picks the width.
 var families = []struct {
 	fam     fonts.Family
 	inFile  string
@@ -66,7 +66,7 @@ func main() {
 	fmt.Printf("pdfcheck: %d checks passed\n", n)
 }
 
-// run wykonuje wszystkie sprawdzenia i zwraca ich liczbę; błąd, gdy choć jedno nie przeszło.
+// run makes all checks and returns their number; an error when any of them failed.
 func run(outDir string, log io.Writer) (int, error) {
 	if _, err := exec.LookPath("pdftotext"); err != nil {
 		return 0, errors.New("pdftotext (Poppler) not found")
@@ -97,7 +97,7 @@ func run(outDir string, log io.Writer) (int, error) {
 		}
 	}
 
-	// Szerokości Encode Sans: słowo w wybranym kroju ma tę samą szerokość co w PDF z jednym właściwym plikiem.
+	// Widths of Encode Sans: a word in the chosen face is as wide as in a PDF with the right file alone.
 	all := fonts.PDFFonts(encodesans.Family, encodesanssemicondensed.Family, encodesanscondensed.Family)
 	for _, f := range families[2:5] {
 		for _, face := range f.fam.Faces {
@@ -116,7 +116,7 @@ func run(outDir string, log io.Writer) (int, error) {
 	return r.passed, nil
 }
 
-// word to słowo mierzone przy wyborze szerokości: długie, żeby różnice szerokości kroju były wyraźne.
+// word is the word measured when choosing a width: long, so that differences between faces stand out.
 const word = "ZażółćgęśląjaźńZAŻÓŁĆGĘŚLĄJAŹŃ"
 
 func page(family, stretch string, face fonts.Face, css, text string) []byte {
@@ -200,7 +200,7 @@ func pdftotext(pdf []byte, bbox bool) (string, error) {
 
 var wordBox = regexp.MustCompile(`<word xMin="([0-9.]+)" yMin="[0-9.]+" xMax="([0-9.]+)"`)
 
-// wordWidth zwraca szerokość pierwszego słowa strony według pdftotext -bbox, w punktach.
+// wordWidth returns the width of the first word on the page according to pdftotext -bbox, in points.
 func wordWidth(pdf []byte) (float64, error) {
 	out, err := pdftotext(pdf, true)
 	if err != nil {

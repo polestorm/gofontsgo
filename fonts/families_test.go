@@ -20,8 +20,8 @@ import (
 	"github.com/polestorm/gofontsgo/notosansmono"
 )
 
-// packages to wszystkie pakiety rodzin z ich rodzinami; TestFamilyPackagesListed pilnuje, żeby żaden katalog
-// z manifest.json nie został pominięty.
+// packages lists every family package with its families; TestFamilyPackagesListed makes sure no directory
+// with a manifest.json is left out.
 var packages = []struct {
 	dir      string
 	families []fonts.Family
@@ -42,7 +42,7 @@ type manifest struct {
 	} `json:"files"`
 }
 
-// pinned to adres pliku przypięty do pełnego commitu: owner/repo/commit/ścieżka.
+// pinned is a file address pinned to a full commit: owner/repo/commit/path.
 var pinned = regexp.MustCompile(`^https://raw\.githubusercontent\.com/([^/]+/[^/]+)/([0-9a-f]{40})/.+`)
 
 func sum(b []byte) string {
@@ -64,8 +64,8 @@ func TestFamilyPackagesListed(t *testing.T) {
 	}
 }
 
-// TestManifest: każdy plik katalogu rodziny ma wpis w manifeście, każdy wpis ma plik o tej samej sumie,
-// adres jest przypięty do commitu, a bajty osadzone w programie to bajty z manifestu (pliki niezmienione).
+// TestManifest: every file of a family directory has an entry in the manifest, every entry has a file with that
+// sum, the address is pinned to a commit, and the bytes embedded in the program are those of the manifest.
 // REQ: FILE-001, FILE-003
 func TestManifest(t *testing.T) {
 	for _, p := range packages {
@@ -112,7 +112,7 @@ func TestManifest(t *testing.T) {
 				} else if sum(face.Data) != want {
 					t.Errorf("%s: embedded %s differs from the manifest", fam.Name, face.FileName)
 				}
-				// Source rodziny to repozytorium i commit, z których pochodzi plik kroju.
+				// The family's Source is the repository and commit the face file comes from.
 				for _, f := range m.Files {
 					if f.Name == face.FileName {
 						mm := pinned.FindStringSubmatch(f.URL)
@@ -126,7 +126,7 @@ func TestManifest(t *testing.T) {
 	}
 }
 
-// TestLicenses: każda rodzina niesie pełny tekst swojego OFL.txt, a NOTICE wymienia rodzinę i jej notę praw
+// TestLicenses: every family carries the full text of its OFL.txt, and NOTICE names the family and its
 // autorskich.
 // REQ: FILE-004
 func TestLicenses(t *testing.T) {
@@ -134,7 +134,7 @@ func TestLicenses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	notice := strings.Join(strings.Fields(string(raw)), " ") // wiersze NOTICE są łamane w dowolnym miejscu
+	notice := strings.Join(strings.Fields(string(raw)), " ") // NOTICE lines may break anywhere
 	for _, p := range packages {
 		ofl, err := os.ReadFile(filepath.Join("..", p.dir, "OFL.txt"))
 		if err != nil {
@@ -158,8 +158,8 @@ func TestLicenses(t *testing.T) {
 	}
 }
 
-// TestStaticFaces: każdy plik to statyczny TrueType/OpenType (bez fvar), a waga i kursywa opisane w pakiecie
-// zgadzają się z tablicą OS/2 pliku.
+// TestStaticFaces: every file is a static TrueType/OpenType font (no fvar), and the weight and style given in
+// the package agree with the file's OS/2 table.
 // REQ: FILE-005
 func TestStaticFaces(t *testing.T) {
 	for _, p := range packages {
@@ -182,8 +182,8 @@ func TestStaticFaces(t *testing.T) {
 	}
 }
 
-// TestCoverage: każdy krój pokrywa zestawy zadeklarowane przez swoją rodzinę; każda rodzina deklaruje co
-// najmniej Polish, a Noto Sans i Encode Sans także Punctuation i Currency (ADR 0001, K2).
+// TestCoverage: every face covers the sets declared by its family; every family declares at least Polish,
+// and Noto Sans and Encode Sans also Punctuation and Currency (ADR 0001, K2).
 // REQ: CMAP-004, CMAP-005
 func TestCoverage(t *testing.T) {
 	required := map[string][]fonts.CharSet{
@@ -221,7 +221,7 @@ func TestCoverage(t *testing.T) {
 	}
 }
 
-// TestErrorCatalog: kody błędów w kodzie i w docs/errors.md to ten sam zbiór.
+// TestErrorCatalog: the error codes in the code and in docs/errors.md are the same set.
 // REQ: API-004
 func TestErrorCatalog(t *testing.T) {
 	b, err := os.ReadFile("../docs/errors.md")

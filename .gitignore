@@ -1,6 +1,6 @@
 .DS_Store
 /.claude/*
 !/.claude/CLAUDE.md
-# wyniki robocze narzędzi; liczby publikowane trafiają do docs/results/
+# working output of the tools; published numbers go to docs/results/
 /out/
 *.test

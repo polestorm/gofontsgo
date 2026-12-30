@@ -10,16 +10,16 @@ import (
 	"testing"
 )
 
-// prefixRow to wiersz tabeli prefiksów w requirements/README.md, np. "| `XML` | `xml.md` | ...".
+// prefixRow is a row of the prefix table in requirements/README.md, e.g. "| `XML` | `xml.md` | ...".
 var prefixRow = regexp.MustCompile("^\\| `([A-Z]{2,5})` \\|")
 
-// anyID to wszystko, co wygląda jak identyfikator wymagania; w wierszu „REQ:” każde takie słowo musi być
-// zdefiniowane, także gdy jego prefiksu nie ma w tabeli (np. identyfikator przeniesiony z innego projektu).
+// anyID is anything that looks like a requirement id; in a "REQ:" line every such word must be defined,
+// also when its prefix is not in the table (e.g. an id carried over from another project).
 var anyID = regexp.MustCompile(`\b[A-Z]{2,5}-\d{3}\b`)
 
-// TestRequirementsCovered sprawdza, że każde przyjęte wymaganie z requirements/ ma test, a każde odwołanie „REQ:” wskazuje istniejące wymaganie (przyjęte albo szkic). Wiersz „Status: szkic”
-// albo „Status: przyjęte” w pliku wymagań dotyczy tabel pod nim, do następnego takiego wiersza
-// (requirements/README.md). Przeniesiony z gonbpratesgo (wzór: gozipgo).
+// TestRequirementsCovered checks that every accepted requirement in requirements/ has a test and that every "REQ:" reference names an existing requirement (accepted or draft). A line "Status: draft"
+// or "Status: accepted" in a requirements file applies to the tables below it, up to the next such line
+// (requirements/README.md). Carried over from gonbpratesgo (model: gozipgo).
 // REQ: API-001
 func TestRequirementsCovered(t *testing.T) {
 	read := func(path string) string {
@@ -39,7 +39,7 @@ func TestRequirementsCovered(t *testing.T) {
 		t.Fatal("no prefixes in requirements/README.md")
 	}
 
-	accepted := map[string]bool{} // identyfikator → czy przyjęty
+	accepted := map[string]bool{} // id → accepted or not
 	docs, _ := filepath.Glob("requirements/*.md")
 	for _, doc := range docs {
 		if filepath.Base(doc) == "README.md" {
@@ -49,7 +49,7 @@ func TestRequirementsCovered(t *testing.T) {
 		for _, line := range strings.Split(read(doc), "\n") {
 			if s, ok := strings.CutPrefix(line, "Status: "); ok {
 				status = strings.TrimSpace(s)
-				if status != "szkic" && status != "przyjęte" {
+				if status != "draft" && status != "accepted" {
 					t.Errorf("%s: unknown status %q", doc, status)
 				}
 				continue
@@ -67,7 +67,7 @@ func TestRequirementsCovered(t *testing.T) {
 			if _, dup := accepted[id]; dup {
 				t.Errorf("requirement %s is defined twice", id)
 			}
-			accepted[id] = status == "przyjęte"
+			accepted[id] = status == "accepted"
 		}
 	}
 
@@ -77,7 +77,7 @@ func TestRequirementsCovered(t *testing.T) {
 			return nil
 		}
 		if d.IsDir() {
-			// pobrane dane i katalogi robocze nie są źródłem odwołań
+			// fetched data and working directories are not a source of references
 			if p == filepath.Join("testdata", "fetched") || p == "out" || (strings.HasPrefix(d.Name(), ".") && p != ".") {
 				return filepath.SkipDir
 			}

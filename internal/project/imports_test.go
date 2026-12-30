@@ -13,11 +13,11 @@ import (
 
 const module = "github.com/polestorm/gofontsgo"
 
-// TestImports pilnuje reguł importu biblioteki: tylko biblioteka standardowa i własne pakiety, bez unsafe;
-// pakiet rodziny (każdy poza fonts, fonts/… i internal/…) importuje tylko embed i pakiet fonts, żeby import
-// jednej rodziny nie wciągał danych innej; pakiet fonts nie importuje os ani net/…, żeby program, który tylko
-// robi PDF, nie niósł serwera HTTP (ADR 0003). Sprawdza też, że go.mod nie ma require.
-// Narzędzia w tools/ są osobnymi modułami i nie podlegają tym regułom.
+// TestImports keeps the import rules of the library: only the standard library and own packages, no unsafe;
+// a family package (any but fonts, fonts/… and internal/…) imports only embed and package fonts, so that
+// importing one family does not pull in another one's data; package fonts imports neither os nor net/…, so a
+// program that only makes PDF carries no HTTP server (ADR 0003). It also checks that go.mod has no require.
+// The tools in tools/ are separate modules and are not subject to these rules.
 // REQ: API-002
 func TestImports(t *testing.T) {
 	gomod, err := os.ReadFile("go.mod")

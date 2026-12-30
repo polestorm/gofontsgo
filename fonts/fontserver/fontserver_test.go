@@ -13,7 +13,7 @@ import (
 	"github.com/polestorm/gofontsgo/jetbrainsmono"
 )
 
-// family to prawdziwy krój TrueType i sztuczny „OpenType” (serwer nie czyta pliku, tylko rozpoznaje typ).
+// family holds a real TrueType face and a fake "OpenType" one (the server does not read files, only their type).
 var family = fonts.Family{Name: "Test", Faces: []fonts.Face{
 	jetbrainsmono.Family.Faces[0],
 	{Weight: 700, Style: fonts.Italic, FileName: "Test-BoldItalic.otf", Data: []byte("OTTO and the rest of a font")},
@@ -80,7 +80,7 @@ func TestHandlerAndCSS(t *testing.T) {
 			t.Errorf("GET %s: %d, want 404", path, resp.StatusCode)
 		}
 	}
-	// Inna treść, inna nazwa: pamięć podręczna przeglądarki nie poda starego pliku.
+	// Other content, other name: a browser cache cannot serve the old file.
 	changed := family.Faces[1]
 	changed.Data = []byte("OTTO changed")
 	if fontserver.Name(changed) == fontserver.Name(family.Faces[1]) {

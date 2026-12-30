@@ -1,11 +1,11 @@
-# Wymagania: użycie w HTML i PDF
+# Requirements: use in HTML and PDF
 
-Status: przyjęte
+Status: accepted
 
-| Id | Wymaganie |
+| Id | Requirement |
 |---|---|
-| USE-001 | `fonts.CSS(url, families...)` daje regułę `@font-face` na każdy krój z `font-family`, `font-style`, `font-weight`, `font-display: swap` i `src: url("…") format("truetype")` (albo `"opentype"` dla OTF z CFF); nazwa i adres są łańcuchami CSS z ucieczkami, więc nie mogą zamknąć reguły; wynik deterministyczny. `CSSDataURL` podaje adres `data:font/ttf;base64,…` (albo `font/otf`). |
-| USE-002 | `fontserver.Handler(families...)` serwuje każdy plik pod `fontserver.Name` (nazwa pliku ze skrótem treści), z `Content-Type` `font/ttf` lub `font/otf`, `Cache-Control: public, max-age=31536000, immutable`, `ETag` (z `If-None-Match` → 304), `X-Content-Type-Options: nosniff`, z obsługą `Range`; nieznana ścieżka to 404; metody inne niż `GET` i `HEAD` to 405. |
-| USE-003 | `fontserver.CSS(prefix, families...)` daje `@font-face` z adresami, które `Handler` zamontowany pod tym prefiksem obsługuje (zgodne z CSP `default-src 'self'`). |
-| USE-004 | `PDFFonts(families...)` zwraca `[]NamedFont{Name, Data}` w kształcie `htmlpdf.Font`; `tools/pdfcheck` (osobny moduł) robi PDF z `gopdfgo/htmlpdf` każdym krojem i sprawdza `pdftotext`, że tekst z polskimi literami, cudzysłowami i walutami jest w nim jako ten sam tekst, a szerokości Encode Sans dają się wybrać obiema drogami z ADR 0003 (K4). |
-| USE-005 | Program importujący jedną rodzinę rośnie o rozmiar jej plików i najwyżej 64 KiB; pakiet `fonts` nie wciąga `net/http`; pomiar `tools/size` zapisany w `docs/results/size.md` (K5, ADR 0003). |
+| USE-001 | `fonts.CSS(url, families...)` gives one `@font-face` rule per face with `font-family`, `font-style`, `font-weight`, `font-display: swap` and `src: url("…") format("truetype")` (or `"opentype"` for OTF with CFF); the name and the address are CSS strings with escapes, so they cannot close the rule; the output is deterministic. `CSSDataURL` gives the address `data:font/ttf;base64,…` (or `font/otf`). |
+| USE-002 | `fontserver.Handler(families...)` serves every file under `fontserver.Name` (the file name with a content hash), with `Content-Type` `font/ttf` or `font/otf`, `Cache-Control: public, max-age=31536000, immutable`, `ETag` (`If-None-Match` → 304), `X-Content-Type-Options: nosniff` and `Range` support; an unknown path is 404; methods other than `GET` and `HEAD` are 405. |
+| USE-003 | `fontserver.CSS(prefix, families...)` gives `@font-face` rules with the addresses that `Handler` mounted at that prefix serves (compatible with a CSP of `default-src 'self'`). |
+| USE-004 | `PDFFonts(families...)` returns `[]NamedFont{Name, Data}` in the shape of `htmlpdf.Font`; `tools/pdfcheck` (a separate module) makes a PDF with `gopdfgo/htmlpdf` in every face and checks with `pdftotext` that a text with Polish letters, quotation marks and currency signs is in it as the same text, and that the widths of Encode Sans can be chosen both ways of ADR 0003 (K4). |
+| USE-005 | A program that imports one family grows by the size of its files and at most 64 KiB; package `fonts` does not pull in `net/http`; the `tools/size` measurement is kept in `docs/results/size.md` (K5, ADR 0003). |

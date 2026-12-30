@@ -18,7 +18,7 @@ func (e *Error) Is(target error) bool {
 	return ok && t.Code == e.Code
 }
 
-// Kody błędów; każdy ma wiersz w docs/errors.md (sprawdza TestErrorCatalog).
+// Error codes; each has a row in docs/errors.md (checked by TestErrorCatalog).
 const (
 	codeSFNTHeader  = "SFNT_HEADER"
 	codeSFNTTable   = "SFNT_TABLE"

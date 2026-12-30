@@ -74,8 +74,8 @@ func fileType(data []byte) (mime, format string) {
 	return "font/ttf", "truetype"
 }
 
-// cssString zapisuje tekst jako łańcuch CSS w cudzysłowie; cudzysłów, ukośnik wsteczny i znaki sterujące są
-// ucieczkami szesnastkowymi (CSS Syntax 3, § 4.3.7), więc nazwa nie może zamknąć reguły.
+// cssString writes text as a quoted CSS string; quotation marks, backslashes and control characters become
+// hexadecimal escapes (CSS Syntax 3, § 4.3.7), so a name cannot close the rule.
 func cssString(s string) string {
 	var b strings.Builder
 	b.WriteByte('"')

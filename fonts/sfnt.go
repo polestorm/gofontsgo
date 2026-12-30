@@ -5,10 +5,10 @@ import (
 	"sort"
 )
 
-// Katalog tablic sfnt według specyfikacji OpenType, rozdział „Organization of an OpenType font”: nagłówek
-// 12 bajtów (sfntVersion, numTables, searchRange, entrySelector, rangeShift), potem numTables rekordów po
-// 16 bajtów (tag, checksum, offset, length). Pola wyszukiwania i sumy kontrolne nie wpływają na odczyt,
-// więc ich nie sprawdzamy; wszystko, co wpływa na odczyt, jest sprawdzane albo odrzucane.
+// The sfnt table directory per the OpenType specification, chapter "Organization of an OpenType font": a
+// 12-byte header (sfntVersion, numTables, searchRange, entrySelector, rangeShift), then numTables records of
+// 16 bytes (tag, checksum, offset, length). The search fields and checksums do not affect reading, so they
+// are not checked; everything that affects reading is checked or rejected.
 
 const (
 	versionTrueType = 0x00010000
@@ -16,7 +16,7 @@ const (
 	versionCFF      = 0x4F54544F // 'OTTO'
 )
 
-// sfnt to sprawdzony katalog tablic jednego pliku.
+// sfnt is the checked table directory of one file.
 type sfnt struct {
 	data   []byte
 	tables map[string][]byte
@@ -62,7 +62,7 @@ func parseSFNT(data []byte) (*sfnt, error) {
 			spans = append(spans, span{tag, off, off + length})
 		}
 	}
-	// Tablice nie mogą na siebie nachodzić: wtedy te same bajty miałyby dwa znaczenia.
+	// Tables must not overlap: the same bytes would then have two meanings.
 	sort.Slice(spans, func(i, j int) bool { return spans[i].off < spans[j].off })
 	for i := 1; i < len(spans); i++ {
 		if spans[i].off < spans[i-1].end {
@@ -72,7 +72,7 @@ func parseSFNT(data []byte) (*sfnt, error) {
 	return f, nil
 }
 
-// table zwraca tablicę o danym znaczniku albo błąd SFNT_TABLE, gdy jej nie ma.
+// table returns the table with the given tag, or an SFNT_TABLE error when there is none.
 func (f *sfnt) table(tag string) ([]byte, error) {
 	t, ok := f.tables[tag]
 	if !ok {
@@ -81,7 +81,7 @@ func (f *sfnt) table(tag string) ([]byte, error) {
 	return t, nil
 }
 
-// numGlyphs czyta liczbę glifów z tablicy maxp (pole na przesunięciu 4 w wersjach 0.5 i 1.0).
+// numGlyphs reads the number of glyphs from the maxp table (the field at offset 4 in versions 0.5 and 1.0).
 func (f *sfnt) numGlyphs() (int, error) {
 	t, err := f.table("maxp")
 	if err != nil {
@@ -93,7 +93,7 @@ func (f *sfnt) numGlyphs() (int, error) {
 	return int(binary.BigEndian.Uint16(t[4:])), nil
 }
 
-// faceInfo to pola tablicy OS/2 i fvar, którymi testy sprawdzają opis kroju w pakiecie rodziny.
+// faceInfo holds the fields of OS/2 and fvar that tests use to check the description of a face in its package.
 type faceInfo struct {
 	weight   int
 	italic   bool

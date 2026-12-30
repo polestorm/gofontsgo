@@ -1,9 +1,8 @@
-# Pliki fontów i dane testowe są porównywane co do bajta (SHA-256 w manifeście): git ich nie przekształca.
-*.ttf binary
-*.otf binary
+* text=auto eol=lf
 /testdata/** -text
 /**/testdata/** -text
-/api/** text eol=lf
-*.go text eol=lf
-*.md text eol=lf
+# Font files and their licence texts are compared byte for byte (SHA-256 in manifest.json): git must not
+# change them.
+*.ttf binary
+*.otf binary
 OFL.txt -text

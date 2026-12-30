@@ -1,42 +1,45 @@
-# gofontsgo — instrukcje dla Claude Code
+# gofontsgo — instructions for Claude Code
 
-Projekt: czcionki na wolnej licencji (SIL OFL 1.1) wbudowane w program Go — z licencją, sprawdzonym pokryciem
-znaków (polskie litery!) i gotowym użyciem w trzech miejscach: strona HTML serwowana przez Go (`@font-face`),
-PDF z `gopdfgo/htmlpdf` (`[]htmlpdf.Font`) i dowolny kod, który chce bajtów fontu. Czyste Go, zero cgo, zero
-zależności. Skrót roboczy: *fonts.
+Project: free fonts (SIL OFL 1.1) embedded in Go programs, with their licences, tested character coverage
+(Polish letters!) and ready use in three places: an HTML page served by Go (`@font-face`), a PDF from
+`gopdfgo/htmlpdf` (`[]htmlpdf.Font`) and any code that wants the bytes of a font. Pure Go, no cgo, no
+dependencies. Short name: *fonts.
 
-Katalog przygotowany 2026-12-06 w sesji ksefbridge (decyzja Michała z 2026-12-06: „gofontsgo — zgoda”). Etapy 0
-(szkielet, test pokrycia wymagań, reguły importów, CI), 1 (15 krojów z manifestami, parser `cmap`,
-`TestCoverage`, `tools/fetchfonts`) i 2 (CSS, `fonts/fontserver`, `PDFFonts`, `tools/pdfcheck`, `tools/size`;
-ADR 0003) wykonane 2026-12-06; **etap 3 w toku**: porównanie z `gofont`, CMAP-006, API-003 zrobione;
-kampania `FuzzCmap` (commit `3957190`, M6, 6 × 4 h = 24 h rdzenia) przeszła bez błędów 2026-12-07 (wpis w
-`docs/test-log.md`; bez nowych ziaren do `testdata/fuzz`); zostaje v0.1.0 z podpisanym tagiem **po zgodzie właściciela**. Repozytorium
-`polestorm/gofontsgo` jest **prywatne** (ADR 0004, zastępuje ADR 0002 pkt 4): bez tematu `gogo` i wpisu
-w `polestorm/README.md`, dopóki właściciel nie zdecyduje inaczej. Pytania otwarte 1–5 rozstrzygnięte 2026-12-06 (ADR 0002: źródła krojów, Encode Sans
-z `thundernixon`, nazwa zostaje, publiczne od v0.1.0, adapter `gopdfgo` u wywołującego). Zacznij od `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md`,
-`docs/adr/open-questions.md`, `requirements/README.md` (wymagania `FILE`, `CMAP`, `USE` są szkicami do przeglądu
-na początku swojego etapu).
+Start with `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md` and `requirements/README.md`.
 
-## Po co
+## State (2026-12-30)
 
-- **Dwóch konsumentów od pierwszego dnia**, obaj trzymają dziś kopie tych samych plików:
-  - xml.pro, sklep #328: `xml.pro/internal/shop/fonts/NotoSans-{Regular,Bold}.ttf` + `OFL.txt` — PDF faktury;
-  - ksefbridge: `ksefbridge.pro/internal/invoicepdf/fonts/` (te same pliki, SHA-256 zgodne) — PDF faktury;
-    a wkrótce GUI ksefbridge w zestawie z xml.pro: Encode Sans w trzech szerokościach i JetBrains Mono
-    (`ksefbridge.pro/docs/architecture/settings-v1.md` §3);
-  - xml.pro ma też Noto Sans (z Italic) i Noto Sans Mono w `internal/esfpdf/fonts` (PDF e-SF), a GUI pobiera
-    Encode Sans z Google Fonts — moduł pozwoli to wbudować.
-- Przy okazji wyszedł problem, który moduł ma łapać testem: **Orbitron (logo StormHorizon) nie ma polskich znaków**,
-  dlatego odpadł. Moduł podaje pokrycie każdego kroju, a test pilnuje zadeklarowanego zestawu.
+- Stages 0–2 done on 2026-12-06 (ADR 0001–0003): 15 faces in 6 family packages with manifests, own `cmap`
+  reader, `fonts.CSS`/`CSSDataURL`/`PDFFonts`, `fonts/fontserver`, tools `fetchfonts`, `pdfcheck`, `size`,
+  `compare`. All requirements in `requirements/` are accepted and tested.
+- Stage 3: comparison with `gofont` in the README, CMAP-006 and API-003 done; the `FuzzCmap` campaign
+  (commit `3957190`, M6, 6 × 4 h = 24 core-hours) passed on 2026-12-07 (`docs/test-log.md`).
+- Open questions: none (`docs/adr/open-questions.md`).
 
-## Jak pracujemy
+## Deviations from the family rules
 
-- najpierw test, potem kod; repozytorium `github.com/polestorm/gofontsgo` założone 2026-12-06, prywatne
-  (ADR 0004); commit i push tylko na prośbę właściciela;
-- **reguły wspólne rodziny go*go** są w globalnym `~/.claude/CLAUDE.md` i nie są tu powtarzane (układ katalogu,
-  README z tabelą porównania, ROADIE, Go 1.26, podpisane tagi, czysty rodowód);
-- pliki fontów są ładunkiem modułu i **leżą w repozytorium** (licencja OFL na to pozwala), każdy z pochodzeniem
-  w manifeście: adres źródła, przypięty commit lub wydanie, SHA-256; `tools/fetchfonts` pobiera je ponownie
-  i sprawdza sumy. Pliki niezmienione — bez podzbiorów, bez przekształceń (inaczej wchodzi klauzula
-  Reserved Font Name);
-- xml.pro i ksefbridge przechodzą na moduł osobnymi zadaniami w ich repozytoriach; tu ich nie edytujemy.
+- **The repository is private** (ADR 0004, owner's decision of 2026-12-06; replaces point 4 of ADR 0002): no
+  `gogo` topic and no entry in `polestorm/README.md` until the owner decides otherwise. It still follows the
+  rules for public repositories, so making it public needs no rework.
+
+## Consumers
+
+- ksefbridge (`ksefbridge.pro/internal/invoicepdf/fonts/`, the same Noto Sans files; later its GUI with
+  Encode Sans in three widths and JetBrains Mono) and xml.pro (`internal/shop/fonts`, `internal/esfpdf/fonts`)
+  keep copies of the fonts today. They move to the module in separate tasks in their own repositories, from a
+  signed tag only; they are never edited from here.
+- **xml.pro is production: do not migrate it.** At most `dev.xml.pro` (owner's decision of 2026-12-30).
+- The problem the module catches with a test: Orbitron (the StormHorizon logo font) has no Polish letters, so it
+  was dropped. Every family declares the character sets it covers and `TestCoverage` checks them on every file.
+
+## How we work
+
+- Test first, then code. Commit and push only when the owner asks.
+- The **family rules** are in the global `~/.claude/CLAUDE.md` and are not repeated here.
+- The font files are the payload of the module and **live in the repository** (the OFL allows it), each with its
+  origin in `<family>/manifest.json`: address pinned to a commit and SHA-256; `tools/fetchfonts` downloads them
+  again and checks the sums. Files stay unchanged: no subsetting, no conversion (otherwise the Reserved Font Name
+  clause applies).
+- Clean provenance: the `cmap` reader is written from the OpenType specification; implementations we do not read
+  are listed in `docs/provenance.md` (they may be run as black boxes, as `tools/compare` does with
+  `golang.org/x/image/font/sfnt`).

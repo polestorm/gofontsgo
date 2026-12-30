@@ -5,8 +5,7 @@ and a tested list of the characters it covers, Polish letters included. Ready to
 page served by Go (`@font-face`, inline or as cached HTTP resources), a PDF made with `gopdfgo/htmlpdf`, and
 any code that wants the bytes of a font. Pure Go, no cgo, no dependencies.
 
-**Status: stage 3 of 3 before v0.1.0 — fonts, coverage check, CSS and PDF helpers and the comparison are in;
-the `cmap` parser has passed its fuzzing campaign. Not released.**
+**Status: v0.1.0, released 2026-12-30.**
 
 | | gofontsgo | `golang.org/x/image/font/gofont` |
 |---|---|---|
@@ -94,9 +93,9 @@ Condensed"`. When a PDF engine gets the files themselves (`PDFFonts`), use `font
 
 ## Status
 
-Stage 3 of the [roadmap](docs/roadmap.md) (in Polish). Not released. The `cmap` parser has a fuzzer; its first campaign
-(24 core-hours on commit `3957190`, 4 hours of wall-clock time, 4.54 billion executions) found no failures
-([test log](docs/test-log.md)).
+v0.1.0, released 2026-12-30 ([changelog](docs/CHANGELOG.md), [roadmap](docs/roadmap.md)). Burn-in of the `cmap`
+reader: 24 core-hours of `FuzzCmap` on commit `3957190` (6 processes × 4 h wall clock on an Apple M6), 4.54
+billion executions, no failures ([test log](docs/test-log.md)).
 
 ## The test corpus
 

@@ -2,7 +2,16 @@
 
 Entries are appended, never edited. Fuzzing is counted in core-hours per fuzzer (see the family rules).
 
-## Unreleased
+## v0.1.0 — 2026-12-30
+
+Released from the commit tagged `v0.1.0`. The library code is the code fuzzed in the campaign on `3957190`
+(later commits changed tools, tests, the API snapshot and documentation). Before tagging, on 2026-12-30:
+`gofmt`, `go vet ./...`, `go test ./...` and the tests of `tools/fetchfonts`, `tools/pdfcheck`,
+`tools/size` and `tools/compare` pass locally (darwin/arm64, Go 1.27.5). CI did not run: the account's Actions
+quota for private repositories was used up. Fuzzing of this version: 24 core-hours of `FuzzCmap`, longest run
+4 h wall clock (below). No dependencies on other modules of the family.
+
+## Before v0.1.0
 
 - 2026-12-06, stage 0: repository tests only (requirements coverage, imports); no library code yet.
 - 2026-12-06, stage 1 (before the first commit): unit tests pass locally (darwin/arm64, Go 1.26.6); all 15

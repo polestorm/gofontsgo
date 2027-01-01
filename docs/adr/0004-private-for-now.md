@@ -1,6 +1,6 @@
 # 0004 The repository stays private for now
 
-Status: accepted · 2026-12-06 (owner's decision of 2026-12-06: "for now it can be private, as the other public
+Status: replaced by ADR 0005 (2027-01-01) · accepted 2026-12-06 (owner's decision of 2026-12-06: "for now it can be private, as the other public
 ones probably do not use it"). Replaces point 4 of ADR 0002 ("public from v0.1.0").
 
 ## Context

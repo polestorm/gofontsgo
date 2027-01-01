@@ -2,6 +2,11 @@
 
 Release tags are signed (SSH key, `git tag -v`) from v0.1.0 on.
 
+## Unreleased
+
+- All text of the repository (comments, design records, requirements) is in English; no code changes.
+- The repository is public (ADR 0005).
+
 ## v0.1.0 — 2026-12-30
 
 First release.

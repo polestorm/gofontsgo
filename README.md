@@ -119,7 +119,7 @@ commands, versions, settings and what counts as a failure are in [docs/methodolo
 - [docs/methodology.md](docs/methodology.md) and [docs/results/](docs/results/) — measurements and raw output
 - [docs/test-log.md](docs/test-log.md) — tests and fuzzing per release
 - [docs/CHANGELOG.md](docs/CHANGELOG.md)
-- `docs/adr/`, `docs/roadmap.md`, `docs/testing.md`, `requirements/` — design records and measurements (Polish)
+- `docs/adr/`, `docs/roadmap.md`, `docs/testing.md`, `requirements/` — design records and measurements
 
 ## License
 

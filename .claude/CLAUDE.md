@@ -7,20 +7,20 @@ dependencies. Short name: *fonts.
 
 Start with `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.md` and `requirements/README.md`.
 
-## State (2026-12-30)
+## State (2027-01-01)
 
 - Stages 0–2 done on 2026-12-06 (ADR 0001–0003): 15 faces in 6 family packages with manifests, own `cmap`
   reader, `fonts.CSS`/`CSSDataURL`/`PDFFonts`, `fonts/fontserver`, tools `fetchfonts`, `pdfcheck`, `size`,
   `compare`. All requirements in `requirements/` are accepted and tested.
 - Stage 3: comparison with `gofont` in the README, CMAP-006 and API-003 done; the `FuzzCmap` campaign
   (commit `3957190`, M6, 6 × 4 h = 24 core-hours) passed on 2026-12-07 (`docs/test-log.md`).
+- v0.1.0 released on 2026-12-30 (signed tag); the whole repository in English since 2026-12-30; public since
+  2027-01-01 (ADR 0005).
 - Open questions: none (`docs/adr/open-questions.md`).
 
 ## Deviations from the family rules
 
-- **The repository is private** (ADR 0004, owner's decision of 2026-12-06; replaces point 4 of ADR 0002): no
-  `gogo` topic and no entry in `polestorm/README.md` until the owner decides otherwise. It still follows the
-  rules for public repositories, so making it public needs no rework.
+- None. The repository is public since 2027-01-01 (ADR 0005, replaces ADR 0004).
 
 ## Consumers
 

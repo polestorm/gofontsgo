@@ -24,12 +24,12 @@ Start with `README.md`, `docs/roadmap.md`, `docs/adr/0001-scope-and-acceptance.m
 
 ## Consumers
 
-- ksefbridge (`ksefbridge.pro/internal/invoicepdf/fonts/`, the same Noto Sans files; later its GUI with
-  Encode Sans in three widths and JetBrains Mono) and xml.pro (`internal/shop/fonts`, `internal/esfpdf/fonts`)
-  keep copies of the fonts today. They move to the module in separate tasks in their own repositories, from a
+- Two private consumer applications keep copies of the fonts today (their names and paths are in the session
+  memory, not in this repository). They move to the module in separate tasks in their own repositories, from a
   signed tag only; they are never edited from here.
-- **xml.pro is production: do not migrate it.** At most `dev.xml.pro` (owner's decision of 2026-12-30).
-- The problem the module catches with a test: Orbitron (the StormHorizon logo font) has no Polish letters, so it
+- **One of them is production: do not migrate it, only its dev deployment** (owner's decision of 2026-12-30;
+  details in the session memory).
+- The problem the module catches with a test: Orbitron (a logo font we considered) has no Polish letters, so it
   was dropped. Every family declares the character sets it covers and `TestCoverage` checks them on every file.
 
 ## How we work

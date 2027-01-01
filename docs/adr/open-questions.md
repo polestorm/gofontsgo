@@ -5,8 +5,8 @@ this file for the record. There are no open questions.
 
 1. **Typeface sources** — from upstream releases (Noto: `notofonts/latin-greek-cyrillic`, a release with static
    TTF; Encode Sans and JetBrains Mono: `google/fonts` or the authors' releases, directory `ofl/…`) or from
-   `google/fonts` alone for all? Establish which release the Noto Sans in xml.pro comes from (SHA-256 in
-   `xml.pro/internal/shop/fonts`).
+   `google/fonts` alone for all? Establish which release the Noto Sans in the consumer applications comes from
+   (by its SHA-256).
 2. **Encode Sans** — `google/fonts` sometimes has it only as a variable font; are there static instances
    300/400/600/700 from the author (Impallari Type), or do we make them ourselves (that changes the file → the
    Reserved Font Name clause; check the family's OFL.txt)?
@@ -28,7 +28,7 @@ this file for the record. There are no open questions.
   Sans (`NotoSans[wdth,wght].ttf`, `JetBrainsMono[wght].ttf`, `EncodeSans[wdth,wght].ttf`); it has static files
   only for Encode Sans Condensed and Semi Condensed (from `impallari/Encode-Sans`, commit `370cdcc`, a version
   from before 2020). `google/fonts` alone for all is out under the "static only" rule (ADR 0001 point 4).
-- **The Noto in xml.pro comes from `notofonts/notofonts.github.io`, variant `unhinted/ttf`**: the SHA-256 of
+- **The Noto in the consumer applications comes from `notofonts/notofonts.github.io`, variant `unhinted/ttf`**: the SHA-256 of
   NotoSans-Regular, NotoSans-Bold and NotoSansMono-Regular match the files on branch `main` byte for byte
   (commit `bfc31afe57`, 2026-12-06); versions in the `name` table: Noto Sans 2.015, Noto Sans Mono 2.014 (the
   latest releases in `notofonts/latin-greek-cyrillic`). The same directory has the files one by one, so

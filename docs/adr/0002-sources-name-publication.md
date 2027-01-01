@@ -16,7 +16,7 @@ section "Findings for questions 1 and 2").
    | Encode Sans (three widths) | `thundernixon/Encode-Sans` | `6407de854a4dc3bfbe2160a11c5b57f5a1baf3bc` | `fonts/EncodeSans/static/` |
    | JetBrains Mono | `JetBrains/JetBrainsMono` | `cd5227bd1f61dff3bbd6c814ceaf7ffd95e947d9` (tag `v2.304`) | `fonts/ttf/` |
 
-   Noto from this source is the same bytes as in xml.pro and ksefbridge (checked 2026-12-06), so moving the
+   Noto from this source is the same bytes as in the two private consumer applications (checked 2026-12-06), so moving the
    consumers does not change their PDFs. `google/fonts` is out: it has these families only as variable fonts.
 2. **Encode Sans from one version (`thundernixon`, 2020)** in all three widths: consistent metrics and the same
    look as the variable font on Google Fonts that the GUI uses today. Inside the files all widths belong to the

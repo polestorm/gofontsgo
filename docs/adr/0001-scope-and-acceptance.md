@@ -1,6 +1,6 @@
 # 0001 Scope and acceptance criteria
 
-Status: accepted · 2026-12-06 (prepared in the ksefbridge session; owner's decision of 2026-12-06 that the
+Status: accepted · 2026-12-06 (prepared in the session of a consumer application; owner's decision of 2026-12-06 that the
 module is made; accepted unchanged by the owner's decision of 2026-12-06 at the end of stage 0). The open
 questions in `open-questions.md` are settled in stage 1.
 
@@ -8,10 +8,10 @@ questions in `open-questions.md` are settled in stage 1.
 
 The family's programs print PDF in pure Go (`gopdfgo/htmlpdf`, without system fonts) and serve HTML pages from a
 local server, often without internet access (a customer's VM) and with a CSP of `default-src 'self'`. Both need a
-font embedded in the program. Today xml.pro and ksefbridge each keep a copy of Noto Sans with a hand-written
-base64 `@font-face` and a list of `htmlpdf.Font`. More typefaces (Encode Sans, its widths for the ksefbridge GUI)
-would multiply the copies. Choosing a typeface also needs to know whether it has Polish letters — Orbitron (the
-StormHorizon logo font) does not.
+font embedded in the program. Today two private consumer applications each keep a copy of Noto Sans with a
+hand-written base64 `@font-face` and a list of `htmlpdf.Font`. More typefaces (Encode Sans, its widths for the GUI
+of one of them) would multiply the copies. Choosing a typeface also needs to know whether it has Polish letters —
+Orbitron, a logo font we considered, does not.
 
 ## Decision
 
@@ -21,8 +21,8 @@ StormHorizon logo font) does not.
    ≈ 0.86 MB).
 3. **A shared package `fonts`** with types and operations, without embedded data:
    - `Family{Name, Faces []Face, License, Source}`, `Face{Weight, Style, FileName, Data}`;
-   - `CSSDataURL(families...)` — `@font-face` with `data:` (a self-contained page, e.g. the input of
-     `ksefview` to PDF);
+   - `CSSDataURL(families...)` — `@font-face` with `data:` (a self-contained page, e.g. one converted
+     to PDF);
    - `Handler(families...)` + `CSSURL(prefix, families...)` — the font as an HTTP resource with a long cache
      (GUI: the browser downloads it once, the page is lighter than with base64; compatible with CSP `'self'`);
    - `PDFFonts(families...) []NamedFont{Name, Data}` — the shape of `htmlpdf.Font` without depending on
@@ -33,9 +33,8 @@ StormHorizon logo font) does not.
    (`gopdfgo/docs/scope.md`), and browsers read TTF.
 5. **Unchanged files**, with the OFL licence and a manifest of origin (address, commit / release, SHA-256);
    `tools/fetchfonts` reproduces and checks them.
-6. The first typefaces — the set proven in xml.pro: **Noto Sans** (Regular, Bold, Italic, BoldItalic) and **Noto
-   Sans Mono** (documents, invoices, e-SF PDF; today copies in `xml.pro/internal/esfpdf/fonts` and
-   `internal/shop/fonts`), **Encode Sans** (300–600; GUI), **Encode Sans Semi Condensed** (400–600; dense
+6. The first typefaces — the set proven in the consumer applications: **Noto Sans** (Regular, Bold, Italic, BoldItalic) and **Noto
+   Sans Mono** (documents, invoices, PDF; today copies in the consumer applications), **Encode Sans** (300–600; GUI), **Encode Sans Semi Condensed** (400–600; dense
    tables), **Encode Sans Condensed** (400, 600; numbers and dates), **JetBrains Mono** (400; fixed width).
    Orbitron is dropped (no Polish letters, owner's decision of 2026-12-06).
 

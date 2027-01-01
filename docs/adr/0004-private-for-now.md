@@ -6,7 +6,7 @@ ones probably do not use it"). Replaces point 4 of ADR 0002 ("public from v0.1.0
 ## Context
 
 Checked on 2026-12-06: no module in `~/Documents/Projects` other than `gofontsgo` itself (and its tools in
-`tools/`) requires `github.com/polestorm/gofontsgo`. The first consumers (xml.pro, ksefbridge) are private and
+`tools/`) requires `github.com/polestorm/gofontsgo`. The first consumers (two private consumer applications) are private and
 can fetch a private module (`GOPRIVATE`, as with the family's other private modules).
 
 ## Decision

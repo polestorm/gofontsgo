@@ -11,6 +11,10 @@ Released from the commit tagged `v0.1.0`. The library code is the code fuzzed in
 quota for private repositories was used up. Fuzzing of this version: 24 core-hours of `FuzzCmap`, longest run
 4 h wall clock (below). No dependencies on other modules of the family.
 
+- 2027-01-01, commit `c00a959` (the library code of v0.1.0, documentation translated): first CI run after the
+  repository became public, full matrix, manual run [53160524889](https://github.com/polestorm/gofontsgo/actions/runs/53160524889):
+  Linux, macOS and Windows with Go 1.26 and stable, 6 of 6 jobs pass.
+
 ## Before v0.1.0
 
 - 2026-12-06, stage 0: repository tests only (requirements coverage, imports); no library code yet.
